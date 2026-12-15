@@ -47,6 +47,22 @@ app.innerHTML = `
         </p>
       </section>
 
+      <section class="info-card gallery-card">
+        <p class="section-label">Our Moments</p>
+        <h2>Little adventures, together</h2>
+        <div class="photo-grid">
+          <button type="button" class="photo photo-wide" data-photo="/photos/moment-gallery.jpg" aria-label="View photo: Gembert and Princess at an art gallery">
+            <img src="/photos/moment-gallery.jpg" alt="Gembert and Princess smiling together at an art gallery" width="1600" height="1200" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="photo" data-photo="/photos/moment-pool.jpg" aria-label="View photo: Gembert and Princess by the pool">
+            <img src="/photos/moment-pool.jpg" alt="Gembert and Princess together by a resort pool" width="1200" height="1600" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="photo" data-photo="/photos/moment-viewpoint.jpg" aria-label="View photo: Gembert and Princess at a mountain viewpoint">
+            <img src="/photos/moment-viewpoint.jpg" alt="Gembert and Princess at a mountain viewpoint under a clear blue sky" width="1200" height="1600" loading="lazy" decoding="async" />
+          </button>
+        </div>
+      </section>
+
       <section class="info-card timeline-card">
         <p class="section-label">Program</p>
 
@@ -124,6 +140,11 @@ app.innerHTML = `
       <strong>Gembert Walog & Princess Torreon</strong>
     </footer>
   </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <img id="lightboxImage" alt="" />
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
+  </dialog>
 
   <audio id="bgMusic" src="/music.mp3" loop preload="none"></audio>
   <button type="button" class="music-toggle" id="musicToggle" aria-label="Play background music" aria-pressed="false">
@@ -259,6 +280,25 @@ musicToggle?.addEventListener('click', () => {
     bgMusic.pause()
     setMusicState(false)
   }
+})
+
+// Photo viewer: tap a photo to see it larger
+const lightbox = document.querySelector<HTMLDialogElement>('#lightbox')
+const lightboxImage = document.querySelector<HTMLImageElement>('#lightboxImage')
+
+document.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach((photo) => {
+  photo.addEventListener('click', () => {
+    if (!lightbox || !lightboxImage) return
+    lightboxImage.src = photo.dataset.photo ?? ''
+    lightboxImage.alt = photo.querySelector('img')?.alt ?? ''
+    lightbox.showModal()
+  })
+})
+
+document.querySelector('#lightboxClose')?.addEventListener('click', () => lightbox?.close())
+// Clicking the dark backdrop (outside the photo) also closes it
+lightbox?.addEventListener('click', (event) => {
+  if (event.target === lightbox) lightbox.close()
 })
 
 const petals = document.querySelector<HTMLDivElement>('.petals')
