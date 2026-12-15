@@ -273,6 +273,35 @@ musicToggle?.addEventListener('click', () => {
   }
 })
 
+// Photo entrance: each photo fades into focus, one after another, when the gallery scrolls into view
+const photoGrid = document.querySelector<HTMLDivElement>('.photo-grid')
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+if (photoGrid && 'IntersectionObserver' in window && !prefersReducedMotion) {
+  photoGrid.classList.add('animate')
+  const photoObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        photoObserver.unobserve(entry.target)
+        // Wait for the picture itself, so guests never see an empty frame fade in
+        const img = entry.target.querySelector('img')
+        const show = () => entry.target.classList.add('in-view')
+        if (!img || (img.complete && img.naturalWidth > 0)) {
+          show()
+        } else {
+          img.addEventListener('load', show, { once: true })
+          img.addEventListener('error', show, { once: true })
+          // Safety net: never leave a photo hidden on a slow connection
+          window.setTimeout(show, 2500)
+        }
+      })
+    },
+    { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
+  )
+  photoGrid.querySelectorAll('.photo').forEach((photo) => photoObserver.observe(photo))
+}
+
 // Photo viewer: tap a photo to see it larger
 const lightbox = document.querySelector<HTMLDialogElement>('#lightbox')
 const lightboxImage = document.querySelector<HTMLImageElement>('#lightboxImage')

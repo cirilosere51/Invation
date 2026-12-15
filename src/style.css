@@ -303,12 +303,28 @@ h1 .amp {
   aspect-ratio: 16 / 10;
 }
 
+.photo {
+  position: relative;
+  isolation: isolate;
+}
+
 .photo img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s ease;
+  /* Slow, cinematic zoom that never stops */
+  animation: kenBurns 16s ease-in-out infinite alternate;
+}
+
+.photo:nth-child(2) img {
+  animation-delay: -5s;
+  transform-origin: 30% 40%;
+}
+
+.photo:nth-child(3) img {
+  animation-delay: -10s;
+  transform-origin: 70% 60%;
 }
 
 /* Keep both faces in frame when the wide photo is cropped */
@@ -316,14 +332,100 @@ h1 .amp {
   object-position: center 70%;
 }
 
-.photo:hover,
-.photo:focus-visible {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 36px var(--shadow);
+/* Soft light that sweeps across the photo */
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
 }
 
-.photo:hover img {
-  transform: scale(1.04);
+.photo:hover::after,
+.photo.in-view::after {
+  animation: shine 1.4s ease forwards;
+}
+
+.photo.in-view:hover::after {
+  animation: shine-again 1.4s ease forwards;
+}
+
+.photo:hover,
+.photo:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px var(--shadow);
+}
+
+/* Before the gallery is on screen, photos wait out of focus */
+.photo-grid.animate .photo:not(.in-view) {
+  opacity: 0;
+}
+
+.photo-grid.animate .photo.in-view {
+  animation: photoIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.photo-grid.animate .photo:nth-child(2).in-view {
+  animation-delay: 0.2s;
+}
+
+.photo-grid.animate .photo:nth-child(3).in-view {
+  animation-delay: 0.4s;
+}
+
+.photo-grid.animate .photo:nth-child(2).in-view::after {
+  animation-delay: 0.9s;
+}
+
+.photo-grid.animate .photo:nth-child(3).in-view::after {
+  animation-delay: 1.1s;
+}
+
+.photo-grid.animate .photo.in-view:hover::after {
+  animation-delay: 0s;
+}
+
+@keyframes photoIn {
+  from {
+    opacity: 0;
+    transform: translateY(36px) scale(0.94);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes shine {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* Same sweep under another name so hovering replays it */
+@keyframes shine-again {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
 }
 
 .photo:focus-visible {
@@ -338,6 +440,31 @@ h1 .amp {
   max-width: min(92vw, 900px);
   max-height: 90vh;
   overflow: visible;
+}
+
+.lightbox[open] img {
+  animation: lightboxIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox[open]::backdrop {
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes lightboxIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
 }
 
 .lightbox::backdrop {
@@ -668,5 +795,15 @@ h1 .amp {
   .lightbox-close {
     top: 8px;
     right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo img,
+  .photo::after,
+  .photo-grid.animate .photo.in-view,
+  .lightbox[open] img,
+  .lightbox[open]::backdrop {
+    animation: none;
   }
 }
