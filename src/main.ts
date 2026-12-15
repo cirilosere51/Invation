@@ -31,7 +31,7 @@ app.innerHTML = `
 
         <div class="details-part">
           <span class="time">4:00 PM onwards</span>
-          <span class="venue">Getafe Poblacion Ambacon</span>
+          <span class="venue">Buyog Ilaya, Getafe, Bohol</span>
         </div>
       </div>
     </header>
