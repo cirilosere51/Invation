@@ -224,9 +224,9 @@ h1 .amp {
 
 .details-part {
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   min-width: 240px;
-  text-align: left;
+  text-align: center;
 }
 
 .time,
