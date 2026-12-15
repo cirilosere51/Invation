@@ -22,7 +22,7 @@ app.innerHTML = `
       <h1><span>Gembert Walog</span><span class="amp">&</span><span>Princess Torreon</span></h1>
       <p class="tagline">Together with our families, we invite you to witness our vows and share our joy.</p>
 
-      <div class="date-panel" id="datePanel" role="button" tabindex="0" title="Add to calendar" aria-label="Add the wedding to your calendar">
+      <div class="date-panel">
         <div class="date-part">
           <span class="label">Monday</span>
           <strong>11</strong>
@@ -190,15 +190,6 @@ const addToCalendar = () => {
 }
 
 confirmAttendanceBtn?.addEventListener('click', addToCalendar)
-
-const datePanel = document.querySelector<HTMLDivElement>('#datePanel')
-datePanel?.addEventListener('click', addToCalendar)
-datePanel?.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter' || event.key === ' ') {
-    event.preventDefault()
-    addToCalendar()
-  }
-})
 
 const updateCountdown = () => {
   const diff = targetDate.getTime() - Date.now()
