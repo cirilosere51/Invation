@@ -167,7 +167,9 @@ const calendarFileUrl = '/wedding.ics'
 // (this also works inside in-app browsers like Messenger)
 const isAppleDevice = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)
 
-// Android and Windows/Linux save the .ics, which opens in the device's default calendar app
+const isAndroid = /Android/i.test(navigator.userAgent)
+
+// Windows/Linux (and Android as a fallback) save the .ics, which opens in the default calendar app
 // (Samsung Calendar, Outlook, Windows Calendar, ...)
 const downloadCalendarFile = () => {
   const link = document.createElement('a')
@@ -178,9 +180,36 @@ const downloadCalendarFile = () => {
   document.body.removeChild(link)
 }
 
+// Android: open the phone's own calendar app (Google Calendar, Samsung Calendar, ...) on a
+// new event that is already filled in, so the guest only has to tap Save.
+const weddingEndDate = new Date('2027-01-11T21:00:00+08:00')
+const weddingTitle = 'Gembert Walog & Princess Torreon Wedding'
+const weddingLocation = 'Municipal Hall of Getafe, Bohol'
+
+const openAndroidCalendar = () => {
+  const extras = [
+    'action=android.intent.action.INSERT',
+    'type=vnd.android.cursor.item/event',
+    `l.beginTime=${targetDate.getTime()}`,
+    `l.endTime=${weddingEndDate.getTime()}`,
+    `S.title=${encodeURIComponent(weddingTitle)}`,
+    `S.eventLocation=${encodeURIComponent(weddingLocation)}`,
+    `S.description=${encodeURIComponent('A special day of love, celebration, and unforgettable memories.')}`,
+  ]
+  window.location.href = `intent:#Intent;${extras.join(';')};end`
+
+  // Some in-app browsers (Messenger, Facebook) block opening apps.
+  // If the calendar did not open, the page is still showing: fall back to the calendar file.
+  window.setTimeout(() => {
+    if (document.visibilityState === 'visible') downloadCalendarFile()
+  }, 1500)
+}
+
 const addToCalendar = () => {
   if (isAppleDevice) {
     window.location.href = calendarFileUrl
+  } else if (isAndroid) {
+    openAndroidCalendar()
   } else {
     downloadCalendarFile()
   }
