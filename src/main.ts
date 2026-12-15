@@ -187,7 +187,9 @@ const updateCountdown = () => {
 updateCountdown()
 setInterval(updateCountdown, 1000)
 
-// Background music: browsers block autoplay with sound, so start on the guest's first tap/keypress
+// Background music: start as soon as the guest scrolls, taps or presses a key.
+// Browsers only allow sound after a real user gesture, so each attempt may be refused;
+// we keep trying on every scroll/touch until one succeeds, then stop listening.
 const bgMusic = document.querySelector<HTMLAudioElement>('#bgMusic')
 const musicToggle = document.querySelector<HTMLButtonElement>('#musicToggle')
 
@@ -197,28 +199,44 @@ const setMusicState = (playing: boolean) => {
   musicToggle?.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music')
 }
 
+const autoStartEvents = ['scroll', 'wheel', 'touchstart', 'touchend', 'pointerdown', 'keydown'] as const
+let autoStartDone = false
+
+const stopAutoStart = () => {
+  autoStartDone = true
+  autoStartEvents.forEach((name) => window.removeEventListener(name, startMusicOnInteraction))
+}
+
 const playMusic = () => {
   if (!bgMusic) return
   bgMusic.volume = 0.5
-  bgMusic.play().then(() => setMusicState(true)).catch(() => setMusicState(false))
+  bgMusic
+    .play()
+    .then(() => {
+      setMusicState(true)
+      stopAutoStart()
+    })
+    .catch(() => setMusicState(false))
 }
 
-const startMusicOnFirstInteraction = (event: Event) => {
-  document.removeEventListener('pointerdown', startMusicOnFirstInteraction)
-  document.removeEventListener('keydown', startMusicOnFirstInteraction)
+function startMusicOnInteraction(event: Event) {
+  if (autoStartDone || !bgMusic?.paused) return
   // The toggle button handles its own click
   if (musicToggle?.contains(event.target as Node)) return
   playMusic()
 }
 
-document.addEventListener('pointerdown', startMusicOnFirstInteraction)
-document.addEventListener('keydown', startMusicOnFirstInteraction)
+autoStartEvents.forEach((name) =>
+  window.addEventListener(name, startMusicOnInteraction, { passive: true, capture: true }),
+)
 
 musicToggle?.addEventListener('click', () => {
   if (!bgMusic) return
   if (bgMusic.paused) {
     playMusic()
   } else {
+    // Guest chose to pause: don't auto-restart on later scrolls
+    stopAutoStart()
     bgMusic.pause()
     setMusicState(false)
   }
