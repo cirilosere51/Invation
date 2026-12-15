@@ -132,7 +132,7 @@ app.innerHTML = `
           <button type="button" class="primary-btn" id="confirmAttendanceBtn">Confirm Attendance</button>
           <a class="secondary-btn" href="https://www.google.com/maps/search/?api=1&query=Buyog+Ilaya%2C+Getafe%2C+Bohol" target="_blank" rel="noreferrer">Get Directions</a>
         </div>
-        <p class="cta-note">Saves the wedding and the RSVP deadline to your calendar, with reminders one week, one day and two hours before.</p>
+        <p class="cta-note">Tap Confirm Attendance, then Save, to add the wedding date and time to your phone's calendar.</p>
       </section>
     </main>
 
@@ -169,23 +169,26 @@ const isAppleDevice = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)
 
 const isAndroid = /Android/i.test(navigator.userAgent)
 
-// Windows/Linux (and Android as a fallback) save the .ics, which opens in the default calendar app
-// (Samsung Calendar, Outlook, Windows Calendar, ...)
-const downloadCalendarFile = () => {
-  const link = document.createElement('a')
-  link.href = calendarFileUrl
-  link.download = 'gembert-princess-wedding.ics'
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
-}
-
-// Android: open the phone's own calendar app (Google Calendar, Samsung Calendar, ...) on a
-// new event that is already filled in, so the guest only has to tap Save.
 const weddingEndDate = new Date('2027-01-11T21:00:00+08:00')
 const weddingTitle = 'Gembert Walog & Princess Torreon Wedding'
 const weddingLocation = 'Municipal Hall of Getafe, Bohol'
+const weddingDetails = 'A special day of love, celebration, and unforgettable memories.'
 
+// 20270111T003000Z style timestamps for Google Calendar
+const toCalendarStamp = (date: Date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
+
+// Google Calendar's own add-event page, already filled in (guest taps Save).
+// On Android phones this opens the Google Calendar app.
+const googleCalendarUrl =
+  'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+  `&text=${encodeURIComponent(weddingTitle)}` +
+  `&dates=${toCalendarStamp(targetDate)}/${toCalendarStamp(weddingEndDate)}` +
+  `&details=${encodeURIComponent(weddingDetails)}` +
+  `&location=${encodeURIComponent(weddingLocation)}` +
+  '&ctz=Asia/Manila'
+
+// Android: open the phone's own calendar app (Google Calendar, Samsung Calendar, ...) on a new
+// event with the date, time and place filled in. If no app can take it, Chrome goes to Google Calendar.
 const openAndroidCalendar = () => {
   const extras = [
     'action=android.intent.action.INSERT',
@@ -194,24 +197,39 @@ const openAndroidCalendar = () => {
     `l.endTime=${weddingEndDate.getTime()}`,
     `S.title=${encodeURIComponent(weddingTitle)}`,
     `S.eventLocation=${encodeURIComponent(weddingLocation)}`,
-    `S.description=${encodeURIComponent('A special day of love, celebration, and unforgettable memories.')}`,
+    `S.description=${encodeURIComponent(weddingDetails)}`,
+    `S.browser_fallback_url=${encodeURIComponent(googleCalendarUrl)}`,
   ]
+
+  // In-app browsers (Messenger, Facebook) may ignore the request entirely.
+  // If nothing took over the screen, open Google Calendar instead. Never download a file here.
+  let leftPage = false
+  const markLeft = () => {
+    leftPage = true
+  }
+  window.addEventListener('blur', markLeft, { once: true })
+  window.addEventListener('pagehide', markLeft, { once: true })
+  document.addEventListener('visibilitychange', markLeft, { once: true })
+
   window.location.href = `intent:#Intent;${extras.join(';')};end`
 
-  // Some in-app browsers (Messenger, Facebook) block opening apps.
-  // If the calendar did not open, the page is still showing: fall back to the calendar file.
   window.setTimeout(() => {
-    if (document.visibilityState === 'visible') downloadCalendarFile()
-  }, 1500)
+    window.removeEventListener('blur', markLeft)
+    window.removeEventListener('pagehide', markLeft)
+    document.removeEventListener('visibilitychange', markLeft)
+    if (!leftPage) window.location.href = googleCalendarUrl
+  }, 2500)
 }
 
 const addToCalendar = () => {
-  if (isAppleDevice) {
+  if (isAppleDevice && navigator.maxTouchPoints > 0) {
+    // iPhone / iPad: shows the Calendar app's own Add sheet with the reminders
     window.location.href = calendarFileUrl
   } else if (isAndroid) {
     openAndroidCalendar()
   } else {
-    downloadCalendarFile()
+    // Computers: open Google Calendar's add-event page in a new tab
+    window.open(googleCalendarUrl, '_blank', 'noopener')
   }
 
   if (confirmAttendanceBtn) {
