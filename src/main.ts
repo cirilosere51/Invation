@@ -142,6 +142,21 @@ app.innerHTML = `
     </footer>
   </div>
 
+  <dialog class="calendar-help" id="calendarHelp" aria-labelledby="calendarHelpTitle">
+    <p class="section-label">Add to your calendar</p>
+    <h3 id="calendarHelpTitle">Open this invitation in your browser</h3>
+    <p>Messenger can't open your phone's calendar. Open the invitation in your browser, then tap <strong>Confirm Attendance</strong> again.</p>
+    <ol>
+      <li>Tap <strong>⋯</strong> at the top right of this screen.</li>
+      <li>Choose <strong>Open in browser</strong> (or <strong>Open in Chrome</strong>).</li>
+      <li>Tap <strong>Confirm Attendance</strong>, then <strong>Save</strong>.</li>
+    </ol>
+    <div class="calendar-help-actions">
+      <button type="button" class="primary-btn" id="copyLinkBtn">Copy link</button>
+      <button type="button" class="secondary-btn" id="calendarHelpClose">Close</button>
+    </div>
+  </dialog>
+
   <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
     <img id="lightboxImage" alt="" />
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
@@ -169,26 +184,27 @@ const isAppleDevice = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)
 
 const isAndroid = /Android/i.test(navigator.userAgent)
 
+// Browsers built into apps (Messenger, Facebook, Instagram, ...) cannot open the calendar app.
+// "; wv)" marks any Android in-app web view.
+const isInAppBrowser = /FBAN|FBAV|FB_IAB|FB4A|Messenger|Instagram|Line\/|; wv\)/i.test(navigator.userAgent)
+
 const weddingEndDate = new Date('2027-01-11T21:00:00+08:00')
 const weddingTitle = 'Gembert Walog & Princess Torreon Wedding'
 const weddingLocation = 'Municipal Hall of Getafe, Bohol'
 const weddingDetails = 'A special day of love, celebration, and unforgettable memories.'
 
-// 20270111T003000Z style timestamps for Google Calendar
-const toCalendarStamp = (date: Date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
+// Computers: save the .ics, which opens in the computer's calendar (Outlook, Windows Calendar, Apple Calendar)
+const downloadCalendarFile = () => {
+  const link = document.createElement('a')
+  link.href = calendarFileUrl
+  link.download = 'gembert-princess-wedding.ics'
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+}
 
-// Google Calendar's own add-event page, already filled in (guest taps Save).
-// On Android phones this opens the Google Calendar app.
-const googleCalendarUrl =
-  'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-  `&text=${encodeURIComponent(weddingTitle)}` +
-  `&dates=${toCalendarStamp(targetDate)}/${toCalendarStamp(weddingEndDate)}` +
-  `&details=${encodeURIComponent(weddingDetails)}` +
-  `&location=${encodeURIComponent(weddingLocation)}` +
-  '&ctz=Asia/Manila'
-
-// Android: open the phone's own calendar app (Google Calendar, Samsung Calendar, ...) on a new
-// event with the date, time and place filled in. If no app can take it, Chrome goes to Google Calendar.
+// Android (Chrome, Samsung Internet, ...): open the phone's own calendar app
+// (Samsung, Xiaomi, Oppo, Google, ...) on a new event with the date, time and place filled in.
 const openAndroidCalendar = () => {
   const extras = [
     'action=android.intent.action.INSERT',
@@ -198,38 +214,43 @@ const openAndroidCalendar = () => {
     `S.title=${encodeURIComponent(weddingTitle)}`,
     `S.eventLocation=${encodeURIComponent(weddingLocation)}`,
     `S.description=${encodeURIComponent(weddingDetails)}`,
-    `S.browser_fallback_url=${encodeURIComponent(googleCalendarUrl)}`,
+    // Only if the phone has no calendar app at all: fall back to the calendar file
+    `S.browser_fallback_url=${encodeURIComponent(new URL(calendarFileUrl, window.location.href).href)}`,
   ]
-
-  // In-app browsers (Messenger, Facebook) may ignore the request entirely.
-  // If nothing took over the screen, open Google Calendar instead. Never download a file here.
-  let leftPage = false
-  const markLeft = () => {
-    leftPage = true
-  }
-  window.addEventListener('blur', markLeft, { once: true })
-  window.addEventListener('pagehide', markLeft, { once: true })
-  document.addEventListener('visibilitychange', markLeft, { once: true })
-
   window.location.href = `intent:#Intent;${extras.join(';')};end`
-
-  window.setTimeout(() => {
-    window.removeEventListener('blur', markLeft)
-    window.removeEventListener('pagehide', markLeft)
-    document.removeEventListener('visibilitychange', markLeft)
-    if (!leftPage) window.location.href = googleCalendarUrl
-  }, 2500)
 }
 
+const calendarHelp = document.querySelector<HTMLDialogElement>('#calendarHelp')
+const copyLinkBtn = document.querySelector<HTMLButtonElement>('#copyLinkBtn')
+
+copyLinkBtn?.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(window.location.href.split('#')[0])
+    copyLinkBtn.textContent = 'Link copied ✓'
+  } catch {
+    copyLinkBtn.textContent = window.location.host
+  }
+})
+
+document.querySelector('#calendarHelpClose')?.addEventListener('click', () => calendarHelp?.close())
+calendarHelp?.addEventListener('click', (event) => {
+  if (event.target === calendarHelp) calendarHelp.close()
+})
+
 const addToCalendar = () => {
+  if (isAndroid && isInAppBrowser) {
+    // Messenger & co. show "Webpage not available" for calendar links: explain how to open the real browser
+    calendarHelp?.showModal()
+    return
+  }
+
   if (isAppleDevice && navigator.maxTouchPoints > 0) {
-    // iPhone / iPad: shows the Calendar app's own Add sheet with the reminders
+    // iPhone / iPad: shows the Calendar app's own Add sheet, with the reminders
     window.location.href = calendarFileUrl
   } else if (isAndroid) {
     openAndroidCalendar()
   } else {
-    // Computers: open Google Calendar's add-event page in a new tab
-    window.open(googleCalendarUrl, '_blank', 'noopener')
+    downloadCalendarFile()
   }
 
   if (confirmAttendanceBtn) {
