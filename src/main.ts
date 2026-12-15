@@ -132,6 +132,7 @@ app.innerHTML = `
           <button type="button" class="primary-btn" id="confirmAttendanceBtn">Confirm Attendance</button>
           <a class="secondary-btn" href="https://www.google.com/maps/search/?api=1&query=Buyog+Ilaya%2C+Getafe%2C+Bohol" target="_blank" rel="noreferrer">Get Directions</a>
         </div>
+        <p class="cta-note">Saves the wedding and the RSVP deadline to your calendar, with reminders one week, one day and two hours before.</p>
       </section>
     </main>
 

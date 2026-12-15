@@ -600,6 +600,14 @@ h1 .amp {
   gap: 14px;
 }
 
+.info-card .cta-note {
+  margin: 14px auto 0;
+  max-width: 30rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 .primary-btn,
 .secondary-btn {
   display: inline-flex;

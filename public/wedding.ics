@@ -5,7 +5,8 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:gembert-princess-wedding-20270111@invation-five.vercel.app
-DTSTAMP:20261216T000000Z
+SEQUENCE:1
+DTSTAMP:20261216T120000Z
 DTSTART:20270111T003000Z
 DTEND:20270111T130000Z
 SUMMARY:Gembert Walog & Princess Torreon Wedding
@@ -13,8 +14,32 @@ DESCRIPTION:A special day of love\, celebration\, and unforgettable memories.
 LOCATION:Buyog Ilaya\, Getafe\, Bohol
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Wedding tomorrow
+DESCRIPTION:Gembert & Princess wedding is one week away
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Gembert & Princess wedding is tomorrow at 8:30 AM
 TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Gembert & Princess wedding starts in 2 hours
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:gembert-princess-rsvp-20270107@invation-five.vercel.app
+SEQUENCE:1
+DTSTAMP:20261216T120000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:RSVP deadline - Gembert & Princess Wedding
+DESCRIPTION:Last day to confirm your attendance for the wedding on January 11\, 2027.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Today is the last day to confirm your attendance for Gembert & Princess wedding
+TRIGGER:PT9H
 END:VALARM
 END:VEVENT
 END:VCALENDAR
