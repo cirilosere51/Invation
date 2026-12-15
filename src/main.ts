@@ -1,6 +1,6 @@
 import './style.css'
 
-const targetDate = new Date('2027-01-11T16:00:00+08:00')
+const targetDate = new Date('2027-01-11T08:30:00+08:00')
 
 const app = document.querySelector<HTMLDivElement>('#app')
 
@@ -30,8 +30,8 @@ app.innerHTML = `
         </div>
 
         <div class="details-part">
-          <span class="time">4:00 PM onwards</span>
-          <span class="venue">Buyog Ilaya, Getafe, Bohol</span>
+          <span class="time">8:30 AM</span>
+          <span class="venue">Municipal Hall of Getafe</span>
         </div>
       </div>
     </header>
