@@ -306,6 +306,38 @@ h1 .amp {
   font-size: 1.1rem;
 }
 
+.sponsors-card {
+  text-align: center;
+}
+
+.sponsors-copy {
+  margin: 0 auto 18px;
+  max-width: 34rem;
+}
+
+.sponsor-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 24px;
+}
+
+.sponsor-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Center the last name when the count is odd */
+.sponsor-list li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .countdown {
   display: grid;
   grid-template-columns: repeat(4, minmax(90px, 1fr));
@@ -533,5 +565,9 @@ h1 .amp {
 
   .countdown {
     grid-template-columns: repeat(2, minmax(100px, 1fr));
+  }
+
+  .sponsor-list {
+    grid-template-columns: 1fr;
   }
 }

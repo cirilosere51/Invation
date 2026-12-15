@@ -68,6 +68,25 @@ app.innerHTML = `
         </div>
       </section>
 
+      <section class="info-card sponsors-card">
+        <p class="section-label">Principal Sponsors</p>
+        <h2>With gratitude</h2>
+        <p class="sponsors-copy">We are blessed to have these special people stand with us as we begin our life together.</p>
+        <ul class="sponsor-list">
+          <li>Herbert Torreon</li>
+          <li>Felisa T. Avenido</li>
+          <li>Carmencita T. Avenido</li>
+          <li>Ma. Roen Morales</li>
+          <li>Cesar Avenido</li>
+          <li>Analyn Pojas &amp; Rey Pojas</li>
+          <li>Lisa Pacaldo</li>
+          <li>Analiza Peacock</li>
+          <li>Jaime Cere</li>
+          <li>Avelardo Sere</li>
+          <li>Russell Deiparine</li>
+        </ul>
+      </section>
+
       <section class="info-card countdown-card">
         <p class="section-label">Countdown to Forever</p>
         <div class="countdown" data-countdown>
