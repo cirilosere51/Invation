@@ -244,6 +244,14 @@ h1 .amp {
   color: var(--muted);
 }
 
+/* Use regular (lining) numbers: the serif font's old-style 1 looks like a capital I */
+.date-part strong,
+.timeline-row strong,
+.unit-box span {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum' 1;
+}
+
 .content {
   padding: 0 38px 22px;
   display: grid;
