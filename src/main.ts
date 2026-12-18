@@ -19,7 +19,7 @@ app.innerHTML = `
       </div>
 
       <p class="eyebrow">You are warmly invited to celebrate</p>
-      <h1><span>Gembert Walog</span><span class="amp">&</span><span>Princess Torreon</span></h1>
+      <h1><span>Paul Gembert S. Walog</span><span class="amp">&</span><span>Princess A. Torreon</span></h1>
       <p class="tagline">Together with our families, we invite you to witness our vows and share our joy.</p>
 
       <div class="date-panel">
@@ -138,7 +138,7 @@ app.innerHTML = `
 
     <footer class="signature reveal">
       <span>With love,</span>
-      <strong>Gembert Walog & Princess Torreon</strong>
+      <strong>Paul Gembert S. Walog & Princess A. Torreon</strong>
     </footer>
   </div>
 
@@ -189,7 +189,7 @@ const isAndroid = /Android/i.test(navigator.userAgent)
 const isInAppBrowser = /FBAN|FBAV|FB_IAB|FB4A|Messenger|Instagram|Line\/|; wv\)/i.test(navigator.userAgent)
 
 const weddingEndDate = new Date('2027-01-11T21:00:00+08:00')
-const weddingTitle = 'Gembert Walog & Princess Torreon Wedding'
+const weddingTitle = 'Paul Gembert S. Walog & Princess A. Torreon Wedding'
 const weddingLocation = 'Municipal Hall of Getafe, Bohol'
 const weddingDetails = 'A special day of love, celebration, and unforgettable memories.'
 
