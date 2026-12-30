@@ -158,7 +158,7 @@ app.innerHTML = `
 
       <section class="info-card rsvp-card">
         <p class="section-label">RSVP</p>
-        <p class="rsvp-copy">We would love to celebrate with you. Kindly confirm your presence by 7th of January.</p>
+        <p class="rsvp-copy">We would love to celebrate with you. Kindly confirm your presence by 11th of January.</p>
         <div class="cta-row">
           <button type="button" class="primary-btn" id="confirmAttendanceBtn">Confirm Attendance</button>
           <a class="secondary-btn" href="https://www.google.com/maps/search/?api=1&query=Buyog+Ilaya%2C+Getafe%2C+Bohol" target="_blank" rel="noreferrer">Get Directions</a>

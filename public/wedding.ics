@@ -28,18 +28,4 @@ DESCRIPTION:Gembert & Princess wedding starts in 2 hours
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT
-BEGIN:VEVENT
-UID:gembert-princess-rsvp-20270107@invation-five.vercel.app
-SEQUENCE:4
-DTSTAMP:20261216T120000Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
-SUMMARY:RSVP deadline - Gembert & Princess Wedding
-DESCRIPTION:Last day to confirm your attendance for the wedding on January 11\, 2027.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Today is the last day to confirm your attendance for Gembert & Princess wedding
-TRIGGER:PT9H
-END:VALARM
-END:VEVENT
 END:VCALENDAR
