@@ -187,16 +187,6 @@ app.innerHTML = `
     </div>
   </dialog>
 
-  <dialog class="calendar-help" id="desktopHelp" aria-labelledby="desktopHelpTitle">
-    <p class="section-label">Add to your calendar</p>
-    <h3 id="desktopHelpTitle">Open this invitation on your phone</h3>
-    <p>To add the wedding and its reminders to your phone's calendar, open this invitation on your phone and tap <strong>Confirm Attendance</strong>.</p>
-    <div class="calendar-help-actions">
-      <button type="button" class="secondary-btn" id="desktopDownload">Add to this computer instead</button>
-      <button type="button" class="secondary-btn" id="desktopHelpClose">Close</button>
-    </div>
-  </dialog>
-
   <dialog class="calendar-help" id="calendarPrompt" aria-labelledby="calendarPromptTitle">
     <p class="section-label">Add to your calendar</p>
     <h3 id="calendarPromptTitle">Save the date on your phone</h3>
@@ -257,15 +247,18 @@ const weddingTitle = 'Paul Gembert S. Walog & Princess A. Torreon Wedding'
 const weddingLocation = 'Buyog Ilaya, Getafe, Bohol'
 const weddingDetails = 'A special day of love, celebration, and unforgettable memories.'
 
-// Computers: save the .ics, which opens in the computer's calendar (Outlook, Windows Calendar, Apple Calendar)
-const downloadCalendarFile = () => {
-  const link = document.createElement('a')
-  link.href = calendarFileUrl
-  link.download = 'gembert-princess-wedding.ics'
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
-}
+// Computers (and Android phones without a calendar app): a filled-in Google Calendar event.
+// One click on Save adds it, and it syncs to the guest's phone calendar with a reminder.
+const toCalendarStamp = (date: Date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
+const googleCalendarUrl =
+  'https://calendar.google.com/calendar/render?' +
+  new URLSearchParams({
+    action: 'TEMPLATE',
+    text: weddingTitle,
+    dates: `${toCalendarStamp(targetDate)}/${toCalendarStamp(weddingEndDate)}`,
+    details: weddingDetails,
+    location: weddingLocation,
+  }).toString()
 
 // Android (Chrome, Samsung Internet, ...): open the phone's own calendar app
 // (Samsung, Xiaomi, Oppo, Google, ...) on a new event with the date, time and place filled in.
@@ -278,22 +271,14 @@ const openAndroidCalendar = () => {
     `S.title=${encodeURIComponent(weddingTitle)}`,
     `S.eventLocation=${encodeURIComponent(weddingLocation)}`,
     `S.description=${encodeURIComponent(weddingDetails)}`,
-    // Only if the phone has no calendar app at all: fall back to the calendar file
-    `S.browser_fallback_url=${encodeURIComponent(new URL(calendarFileUrl, window.location.href).href)}`,
+    // Only if the phone has no calendar app at all: fall back to Google Calendar (never a file download)
+    `S.browser_fallback_url=${encodeURIComponent(googleCalendarUrl)}`,
   ]
   window.location.href = `intent:#Intent;${extras.join(';')};end`
 }
 
 const calendarHelp = document.querySelector<HTMLDialogElement>('#calendarHelp')
-const desktopHelp = document.querySelector<HTMLDialogElement>('#desktopHelp')
-document.querySelector('#desktopDownload')?.addEventListener('click', () => {
-  desktopHelp?.close()
-  downloadCalendarFile()
-})
-document.querySelector('#desktopHelpClose')?.addEventListener('click', () => desktopHelp?.close())
-desktopHelp?.addEventListener('click', (event) => {
-  if (event.target === desktopHelp) desktopHelp.close()
-})
+
 const copyLinkBtn = document.querySelector<HTMLButtonElement>('#copyLinkBtn')
 
 copyLinkBtn?.addEventListener('click', async () => {
@@ -323,9 +308,8 @@ const addToCalendar = () => {
   } else if (isAndroid) {
     openAndroidCalendar()
   } else {
-    // Computer: there is no phone calendar here, so explain instead of silently downloading a file
-    desktopHelp?.showModal()
-    return
+    // Computer: open the filled-in Google Calendar event in a new tab
+    window.open(googleCalendarUrl, '_blank', 'noopener')
   }
 
   if (confirmAttendanceBtn) {
