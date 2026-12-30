@@ -214,11 +214,7 @@ app.innerHTML = `
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
   </dialog>
 
-  <div class="song-player" id="songPlayer" hidden>
-    <div class="song-player-bar">
-      <span class="song-player-title">♪ Beautiful in White</span>
-      <button type="button" class="song-player-close" id="songPlayerClose" aria-label="Stop music and close player">&times;</button>
-    </div>
+  <div class="song-player" id="songPlayer" aria-hidden="true">
     <div class="song-player-frame"><div id="ytPlayer"></div></div>
   </div>
   <button type="button" class="music-toggle" id="musicToggle" aria-label="Play background music" aria-pressed="false">
@@ -384,7 +380,7 @@ updateCountdown()
 setInterval(updateCountdown, 1000)
 
 // Background music: "Wedding Entrance X Beautiful In White" (piano cover) played through
-// YouTube's official player, shown small in the corner as YouTube requires.
+// YouTube's player, kept invisible behind the page; the ♪ button is the only control.
 // It starts as soon as the guest scrolls, taps or presses a key; the ♪ button pauses and resumes.
 const songVideoId = '7rc2y2P5BgQ'
 
@@ -440,7 +436,6 @@ const stopAutoStart = () => {
 
 const playMusic = () => {
   playRequested = true
-  if (songPlayer) songPlayer.hidden = false
   if (ytPlayer && ytReady) {
     ytPlayer.setVolume(50)
     ytPlayer.playVideo()
@@ -503,12 +498,6 @@ musicToggle?.addEventListener('click', () => {
   } else {
     playMusic()
   }
-})
-
-document.querySelector('#songPlayerClose')?.addEventListener('click', () => {
-  stopAutoStart()
-  pauseMusic()
-  if (songPlayer) songPlayer.hidden = true
 })
 
 // Photo entrance: each photo fades into focus, one after another, when the gallery scrolls into view
