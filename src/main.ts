@@ -89,18 +89,6 @@ app.innerHTML = `
           <span>Civil Wedding Ceremony</span>
           <strong>8:30 PM</strong>
         </div>
-        <div class="timeline-row">
-          <span>Family Blessing</span>
-          <strong>4:15 PM</strong>
-        </div>
-        <div class="timeline-row">
-          <span>Reception</span>
-          <strong>5:00 PM</strong>
-        </div>
-        <div class="timeline-row">
-          <span>Dance & Celebration</span>
-          <strong>6:30 PM</strong>
-        </div>
       </section>
 
       <section class="info-card sponsors-card mention-card">

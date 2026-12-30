@@ -1855,3 +1855,8 @@ h1 .amp {
   height: 100%;
   border: 0;
 }
+
+/* A single program item needs no connecting line */
+.timeline-row:only-of-type::after {
+  display: none;
+}
