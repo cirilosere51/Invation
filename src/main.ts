@@ -214,7 +214,13 @@ app.innerHTML = `
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
   </dialog>
 
-  <audio id="bgMusic" src="/music.mp3" loop preload="none"></audio>
+  <div class="song-player" id="songPlayer" hidden>
+    <div class="song-player-bar">
+      <span class="song-player-title">♪ Beautiful in White</span>
+      <button type="button" class="song-player-close" id="songPlayerClose" aria-label="Stop music and close player">&times;</button>
+    </div>
+    <div class="song-player-frame"><div id="ytPlayer"></div></div>
+  </div>
   <button type="button" class="music-toggle" id="musicToggle" aria-label="Play background music" aria-pressed="false">
     <span aria-hidden="true">♪</span>
   </button>
@@ -377,13 +383,48 @@ const updateCountdown = () => {
 updateCountdown()
 setInterval(updateCountdown, 1000)
 
-// Background music: start as soon as the guest scrolls, taps or presses a key.
-// Browsers only allow sound after a real user gesture, so each attempt may be refused;
-// we keep trying on every scroll/touch until one succeeds, then stop listening.
-const bgMusic = document.querySelector<HTMLAudioElement>('#bgMusic')
+// Background music: "Wedding Entrance X Beautiful In White" (piano cover) played through
+// YouTube's official player, shown small in the corner as YouTube requires.
+// It starts as soon as the guest scrolls, taps or presses a key; the ♪ button pauses and resumes.
+const songVideoId = '7rc2y2P5BgQ'
+
+type YTPlayer = {
+  playVideo: () => void
+  pauseVideo: () => void
+  setVolume: (volume: number) => void
+}
+type YTNamespace = {
+  Player: new (
+    element: string | HTMLElement,
+    options: {
+      videoId: string
+      width?: string
+      height?: string
+      playerVars?: Record<string, string | number>
+      events?: {
+        onReady?: () => void
+        onStateChange?: (event: { data: number }) => void
+      }
+    },
+  ) => YTPlayer
+  PlayerState: { PLAYING: number; PAUSED: number; ENDED: number }
+}
+declare global {
+  interface Window {
+    YT?: YTNamespace
+    onYouTubeIframeAPIReady?: () => void
+  }
+}
+
 const musicToggle = document.querySelector<HTMLButtonElement>('#musicToggle')
+const songPlayer = document.querySelector<HTMLDivElement>('#songPlayer')
+let ytPlayer: YTPlayer | null = null
+let ytReady = false
+let playRequested = false
+let musicPlaying = false
 
 const setMusicState = (playing: boolean) => {
+  musicPlaying = playing
   musicToggle?.classList.toggle('playing', playing)
   musicToggle?.setAttribute('aria-pressed', String(playing))
   musicToggle?.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music')
@@ -394,25 +435,59 @@ let autoStartDone = false
 
 const stopAutoStart = () => {
   autoStartDone = true
-  autoStartEvents.forEach((name) => window.removeEventListener(name, startMusicOnInteraction))
+  autoStartEvents.forEach((name) => window.removeEventListener(name, startMusicOnInteraction, { capture: true }))
 }
 
 const playMusic = () => {
-  if (!bgMusic) return
-  bgMusic.volume = 0.5
-  bgMusic
-    .play()
-    .then(() => {
-      setMusicState(true)
-      stopAutoStart()
-    })
-    .catch(() => setMusicState(false))
+  playRequested = true
+  if (songPlayer) songPlayer.hidden = false
+  if (ytPlayer && ytReady) {
+    ytPlayer.setVolume(50)
+    ytPlayer.playVideo()
+  }
 }
 
+const pauseMusic = () => {
+  playRequested = false
+  ytPlayer?.pauseVideo()
+  setMusicState(false)
+}
+
+window.onYouTubeIframeAPIReady = () => {
+  if (!window.YT) return
+  const states = window.YT.PlayerState
+  ytPlayer = new window.YT.Player('ytPlayer', {
+    videoId: songVideoId,
+    width: '100%',
+    height: '100%',
+    playerVars: { playsinline: 1, loop: 1, playlist: songVideoId, rel: 0, modestbranding: 1 },
+    events: {
+      onReady: () => {
+        ytReady = true
+        if (playRequested) playMusic()
+      },
+      onStateChange: ({ data }) => {
+        if (data === states.PLAYING) {
+          setMusicState(true)
+          stopAutoStart()
+        } else if (data === states.PAUSED || data === states.ENDED) {
+          setMusicState(false)
+        }
+      },
+    },
+  })
+}
+
+const ytScript = document.createElement('script')
+ytScript.src = 'https://www.youtube.com/iframe_api'
+ytScript.async = true
+document.head.appendChild(ytScript)
+
 function startMusicOnInteraction(event: Event) {
-  if (autoStartDone || !bgMusic?.paused) return
-  // The toggle button handles its own click
-  if (musicToggle?.contains(event.target as Node)) return
+  if (autoStartDone || musicPlaying) return
+  // The toggle button and the player handle their own taps
+  const target = event.target as Node
+  if (musicToggle?.contains(target) || songPlayer?.contains(target)) return
   playMusic()
 }
 
@@ -421,15 +496,19 @@ autoStartEvents.forEach((name) =>
 )
 
 musicToggle?.addEventListener('click', () => {
-  if (!bgMusic) return
-  if (bgMusic.paused) {
-    playMusic()
-  } else {
+  if (musicPlaying) {
     // Guest chose to pause: don't auto-restart on later scrolls
     stopAutoStart()
-    bgMusic.pause()
-    setMusicState(false)
+    pauseMusic()
+  } else {
+    playMusic()
   }
+})
+
+document.querySelector('#songPlayerClose')?.addEventListener('click', () => {
+  stopAutoStart()
+  pauseMusic()
+  if (songPlayer) songPlayer.hidden = true
 })
 
 // Photo entrance: each photo fades into focus, one after another, when the gallery scrolls into view
