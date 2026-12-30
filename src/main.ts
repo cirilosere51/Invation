@@ -188,15 +188,24 @@ app.innerHTML = `
   <dialog class="calendar-help" id="calendarHelp" aria-labelledby="calendarHelpTitle">
     <p class="section-label">Add to your calendar</p>
     <h3 id="calendarHelpTitle">Open this invitation in your browser</h3>
-    <p>Messenger can't open your phone's calendar. Open the invitation in your browser, then tap <strong>Confirm Attendance</strong> again.</p>
-    <ol>
-      <li>Tap <strong>⋯</strong> at the top right of this screen.</li>
-      <li>Choose <strong>Open in browser</strong> (or <strong>Open in Chrome</strong>).</li>
-      <li>Tap <strong>Confirm Attendance</strong>, then <strong>Save</strong>.</li>
-    </ol>
+    <p>Messenger can't open your phone's calendar. Tap <strong>Open in Chrome</strong>, then <strong>Add to Calendar</strong> and <strong>Save</strong>.</p>
     <div class="calendar-help-actions">
-      <button type="button" class="primary-btn" id="copyLinkBtn">Copy link</button>
+      <a class="primary-btn" id="openChromeBtn" href="#">Open in Chrome</a>
+    </div>
+    <p class="calendar-help-alt">If Chrome doesn't open: tap <strong>⋯</strong> at the top right, choose <strong>Open in browser</strong>, then tap <strong>Confirm Attendance</strong> again.</p>
+    <div class="calendar-help-actions">
+      <button type="button" class="secondary-btn" id="copyLinkBtn">Copy link</button>
       <button type="button" class="secondary-btn" id="calendarHelpClose">Close</button>
+    </div>
+  </dialog>
+
+  <dialog class="calendar-help" id="calendarPrompt" aria-labelledby="calendarPromptTitle">
+    <p class="section-label">Add to your calendar</p>
+    <h3 id="calendarPromptTitle">Save the date on your phone</h3>
+    <p>Tap <strong>Add to Calendar</strong>, then <strong>Save</strong>, to add the wedding date and time to your phone's calendar.</p>
+    <div class="calendar-help-actions">
+      <button type="button" class="primary-btn" id="calendarPromptAdd">Add to Calendar</button>
+      <button type="button" class="secondary-btn" id="calendarPromptClose">Not now</button>
     </div>
   </dialog>
 
@@ -302,6 +311,33 @@ const addToCalendar = () => {
 }
 
 confirmAttendanceBtn?.addEventListener('click', addToCalendar)
+
+// Messenger on Android: jump straight to Chrome. The ?calendar=1 flag makes the
+// invitation offer the one-tap Add to Calendar prompt as soon as Chrome opens it.
+const openChromeBtn = document.querySelector<HTMLAnchorElement>('#openChromeBtn')
+if (openChromeBtn) {
+  const target = new URL(window.location.href)
+  target.hash = ''
+  target.searchParams.set('calendar', '1')
+  openChromeBtn.href = `intent://${target.host}${target.pathname}${target.search}#Intent;scheme=https;package=com.android.chrome;end`
+}
+
+const calendarPrompt = document.querySelector<HTMLDialogElement>('#calendarPrompt')
+document.querySelector('#calendarPromptAdd')?.addEventListener('click', () => {
+  calendarPrompt?.close()
+  addToCalendar()
+})
+document.querySelector('#calendarPromptClose')?.addEventListener('click', () => calendarPrompt?.close())
+calendarPrompt?.addEventListener('click', (event) => {
+  if (event.target === calendarPrompt) calendarPrompt.close()
+})
+
+const pageUrl = new URL(window.location.href)
+if (pageUrl.searchParams.has('calendar')) {
+  pageUrl.searchParams.delete('calendar')
+  history.replaceState(null, '', pageUrl.pathname + pageUrl.search + pageUrl.hash)
+  if (!isInAppBrowser) calendarPrompt?.showModal()
+}
 
 // Update one countdown number, with a small tick animation when it changes
 const setUnit = (unit: HTMLElement | null, value: number) => {

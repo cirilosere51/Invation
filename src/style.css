@@ -1815,3 +1815,18 @@ h1 .amp {
     margin: 14px 0;
   }
 }
+
+/* Calendar help: secondary instructions under the Open in Chrome button */
+.calendar-help .calendar-help-alt {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.calendar-help .calendar-help-actions + .calendar-help-alt {
+  margin-top: 16px;
+}
+
+.calendar-help .calendar-help-alt + .calendar-help-actions {
+  margin-top: 12px;
+}
