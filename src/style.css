@@ -920,3 +920,714 @@ h1 .amp {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   White & maroon redesign
+   Maroon velvet page, white invitation card with a fine inner frame,
+   maroon hero and countdown panels with white type.
+   ========================================================================== */
+
+body {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 22px),
+    radial-gradient(circle at 50% 0%, #9a1a35 0%, transparent 60%),
+    linear-gradient(160deg, #6e0019 0%, #4f0012 55%, #3a000d 100%);
+  background-attachment: fixed;
+}
+
+.page-shell {
+  background: #ffffff;
+  border: none;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.25),
+    0 40px 90px rgba(20, 0, 6, 0.55);
+  backdrop-filter: none;
+}
+
+/* Fine maroon frame inside the card, like a printed invitation */
+.page-shell::before {
+  inset: 12px;
+  left: 12px;
+  top: 12px;
+  width: auto;
+  height: auto;
+  border: 1px solid rgba(128, 0, 32, 0.28);
+  border-radius: 24px;
+  background: none;
+  filter: none;
+  opacity: 1;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.page-shell::after {
+  display: none;
+}
+
+/* Petals float above every section */
+.petals {
+  z-index: 3;
+}
+
+.petal {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(244, 214, 221, 0.85));
+  box-shadow: 0 0 0 1px rgba(128, 0, 32, 0.12), 0 2px 6px rgba(60, 0, 14, 0.18);
+}
+
+/* ---- Hero: maroon panel with white type ---- */
+.hero-card {
+  margin-bottom: 26px;
+  padding-bottom: 46px;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.14), transparent 55%),
+    linear-gradient(170deg, #8a0a2b 0%, #800020 45%, #5c0016 100%);
+  border-radius: 0 0 50% 50% / 0 0 48px 48px;
+  color: #fff;
+}
+
+.hero-topline {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.eyebrow {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+h1 {
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(30, 0, 8, 0.35);
+}
+
+h1 .amp {
+  color: #f3d9df;
+}
+
+.tagline {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.date-part,
+.details-part {
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 34px rgba(30, 0, 8, 0.3);
+}
+
+.date-part .label {
+  color: var(--rose);
+}
+
+.date-part strong {
+  color: var(--rose-deep);
+}
+
+/* ---- Cards ---- */
+.info-card {
+  background: #fff;
+  border-color: rgba(128, 0, 32, 0.16);
+  box-shadow: 0 12px 30px rgba(92, 0, 22, 0.07);
+}
+
+.section-label {
+  color: var(--rose);
+}
+
+/* ---- Countdown: maroon panel ---- */
+.countdown-card {
+  background: linear-gradient(160deg, #800020 0%, #5c0016 100%);
+  border-color: transparent;
+  box-shadow: 0 18px 40px rgba(92, 0, 22, 0.28);
+}
+
+.countdown-card .section-label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.unit-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.unit-box span {
+  color: #fff;
+}
+
+.unit-box small {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---- Photos ---- */
+.photo {
+  background: var(--blush);
+  box-shadow: 0 12px 28px rgba(92, 0, 22, 0.16);
+  border-color: #fff;
+  outline: 1px solid rgba(128, 0, 32, 0.15);
+}
+
+/* ---- Buttons ---- */
+.primary-btn {
+  background: linear-gradient(135deg, #8a0a2b, #5c0016);
+  box-shadow: 0 14px 30px rgba(128, 0, 32, 0.3);
+}
+
+.secondary-btn {
+  border-color: var(--rose);
+  color: var(--rose);
+}
+
+/* White music button stands out on the maroon page */
+.music-toggle {
+  background: #fff;
+  color: var(--rose);
+  border: 1px solid rgba(128, 0, 32, 0.25);
+  box-shadow: 0 12px 28px rgba(20, 0, 6, 0.4);
+  opacity: 0.92;
+}
+
+/* ==========================================================================
+   Professional polish
+   Open, centered sections separated by ornaments instead of boxed cards.
+   ========================================================================== */
+
+.content {
+  gap: 18px;
+  padding-bottom: 36px;
+}
+
+/* Sections: open layout, no boxes */
+.info-card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 34px 8px;
+  text-align: center;
+}
+
+/* Hairline between open sections */
+.info-card + .info-card:not(.countdown-card):not(.rsvp-card) {
+  border-top: 1px solid rgba(128, 0, 32, 0.1);
+}
+
+.section-label {
+  margin-bottom: 12px;
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
+}
+
+.info-card h2 {
+  font-size: clamp(2rem, 4.4vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+/* Ornament under every heading: line, diamond, line */
+.info-card h2::after {
+  content: '';
+  display: block;
+  width: 132px;
+  height: 12px;
+  margin: 16px auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='12' viewBox='0 0 132 12'%3E%3Cpath d='M0 6h52M80 6h52' stroke='%23800020' stroke-opacity='.45' stroke-width='1'/%3E%3Cpath d='M66 1l5 5-5 5-5-5z' fill='none' stroke='%23800020' stroke-width='1.2'/%3E%3Ccircle cx='56' cy='6' r='1.4' fill='%23800020'/%3E%3Ccircle cx='76' cy='6' r='1.4' fill='%23800020'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.info-card > p:not(.section-label) {
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--text);
+}
+
+/* ---- Program: centered timeline ---- */
+.timeline-card {
+  gap: 0;
+}
+
+.timeline-card h2 {
+  margin-bottom: 18px;
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: 1fr 34px 1fr;
+  align-items: center;
+  gap: 0;
+  max-width: 30rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 0;
+  border-bottom: none;
+  /* vertical line through the dots */
+  background: linear-gradient(rgba(128, 0, 32, 0.22), rgba(128, 0, 32, 0.22)) center / 1px 100% no-repeat;
+}
+
+.timeline-row:first-of-type {
+  background-size: 1px 50%;
+  background-position: center bottom;
+}
+
+.timeline-row:last-of-type {
+  background-size: 1px 50%;
+  background-position: center top;
+}
+
+.timeline-row strong {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  padding-right: 18px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--rose);
+}
+
+.timeline-row::before {
+  content: '';
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--rose);
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.timeline-row span {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+  padding-left: 18px;
+  text-align: left;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+/* ---- Parents & sponsors ---- */
+.sponsors-copy {
+  margin-bottom: 26px;
+}
+
+.sponsor-list {
+  gap: 0 32px;
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.sponsor-list li {
+  padding: 9px 0;
+  border-bottom: none;
+  font-size: 1.22rem;
+  font-weight: 500;
+}
+
+.mention-grid {
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.mention-family {
+  padding: 18px 12px 12px;
+  border: 1px solid rgba(128, 0, 32, 0.14);
+  border-radius: 18px;
+  background: #fdf9fa;
+}
+
+.mention-family h3 {
+  margin-bottom: 4px;
+}
+
+/* ---- Photos: slightly tighter, refined frames ---- */
+.photo-grid {
+  margin-top: 26px;
+}
+
+/* ---- Countdown: framed maroon panel ---- */
+.countdown-card {
+  margin-top: 8px;
+  padding: 38px 26px;
+  border-radius: 26px;
+  box-shadow:
+    inset 0 0 0 6px #800020,
+    inset 0 0 0 7px rgba(255, 255, 255, 0.35),
+    0 18px 40px rgba(92, 0, 22, 0.25);
+}
+
+.countdown-card h2 {
+  color: #fff;
+}
+
+.countdown-card h2::after {
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+}
+
+.countdown {
+  max-width: 34rem;
+  margin: 22px auto 0;
+}
+
+.unit-box {
+  min-height: 100px;
+  border-radius: 16px;
+}
+
+/* ---- RSVP: soft panel ---- */
+.rsvp-card {
+  margin-top: 8px;
+  padding: 38px 26px;
+  border-radius: 26px;
+  background: #fbf5f6;
+  border: 1px solid rgba(128, 0, 32, 0.12);
+}
+
+.rsvp-copy {
+  max-width: 30rem;
+  margin: 0 auto 6px;
+}
+
+.primary-btn,
+.secondary-btn {
+  min-width: 190px;
+  justify-content: center;
+  letter-spacing: 0.04em;
+}
+
+/* ---- Signature ---- */
+.signature {
+  padding-top: 8px;
+  padding-bottom: 48px;
+}
+
+.signature span {
+  letter-spacing: 0.32em;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 640px) {
+  .info-card {
+    padding: 28px 2px;
+  }
+
+  .countdown-card,
+  .rsvp-card {
+    padding: 32px 18px;
+  }
+
+  .timeline-row {
+    grid-template-columns: 1fr 28px 1.25fr;
+  }
+
+  .timeline-row strong {
+    padding-right: 12px;
+    font-size: 1.1rem;
+  }
+
+  .timeline-row span {
+    padding-left: 12px;
+  }
+}
+
+/* Keep the maroon countdown panel and soft RSVP panel over the open-section reset */
+.info-card.countdown-card {
+  background: linear-gradient(160deg, #800020 0%, #5c0016 100%);
+}
+
+.info-card.rsvp-card {
+  background: #fbf5f6;
+  border: 1px solid rgba(128, 0, 32, 0.12);
+  border-radius: 26px;
+}
+
+.info-card.countdown-card {
+  border-radius: 26px;
+}
+
+.info-card > p.cta-note {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .timeline-row {
+    grid-template-columns: 0.75fr 24px 1.5fr;
+  }
+
+  .timeline-row strong {
+    padding-right: 10px;
+    font-size: 1.05rem;
+  }
+
+  .timeline-row span {
+    padding-left: 10px;
+    font-size: 0.92rem;
+  }
+}
+
+/* Timeline line follows the diamond column at any column width */
+.timeline-row,
+.timeline-row:first-of-type,
+.timeline-row:last-of-type {
+  position: relative;
+  background: none;
+}
+
+.timeline-row::before {
+  position: relative;
+  z-index: 1;
+}
+
+.timeline-row::after {
+  content: '';
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  align-self: stretch;
+  width: 1px;
+  margin: -14px 0;
+  background: rgba(128, 0, 32, 0.22);
+}
+
+.timeline-row:first-of-type::after {
+  margin-top: 0;
+  align-self: end;
+  height: calc(50% + 14px);
+  margin-bottom: -14px;
+}
+
+.timeline-row:last-of-type::after {
+  margin-bottom: 0;
+  align-self: start;
+  height: calc(50% + 14px);
+  margin-top: -14px;
+}
+
+/* Sections without a heading get the ornament under their label instead */
+.timeline-card .section-label::after,
+.countdown-card .section-label::after,
+.rsvp-card .section-label::after {
+  content: '';
+  display: block;
+  width: 132px;
+  height: 12px;
+  margin: 14px auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='12' viewBox='0 0 132 12'%3E%3Cpath d='M0 6h52M80 6h52' stroke='%23800020' stroke-opacity='.45' stroke-width='1'/%3E%3Cpath d='M66 1l5 5-5 5-5-5z' fill='none' stroke='%23800020' stroke-width='1.2'/%3E%3Ccircle cx='56' cy='6' r='1.4' fill='%23800020'/%3E%3Ccircle cx='76' cy='6' r='1.4' fill='%23800020'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.countdown-card .section-label::after {
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+}
+
+.timeline-card .section-label {
+  margin-bottom: 20px;
+}
+
+.rsvp-card .section-label {
+  margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   Motion effects (only when the guest's phone allows motion)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- Opening: names, ampersand and date cards arrive one after another ---- */
+  .hero-topline,
+  .eyebrow,
+  h1 span,
+  .tagline,
+  .date-part,
+  .details-part {
+    animation: heroIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .hero-topline { animation-delay: 0.1s; }
+  .eyebrow { animation-delay: 0.25s; }
+  h1 span:nth-child(1) { animation-delay: 0.4s; }
+  h1 span:nth-child(2) { animation: ampIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s backwards; }
+  h1 span:nth-child(3) { animation-delay: 0.9s; }
+  .tagline { animation-delay: 1.15s; }
+  .date-part { animation-delay: 1.35s; }
+  .details-part { animation-delay: 1.5s; }
+
+  /* Ampersand keeps a gentle heartbeat */
+  h1 .amp {
+    display: inline-block;
+  }
+
+  h1 span.amp {
+    animation:
+      ampIn 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s backwards,
+      heartbeat 3.2s ease-in-out 2s infinite;
+  }
+
+  /* Soft light drifting across the maroon hero */
+  .hero-card {
+    overflow: hidden;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    inset: -40% -20%;
+    z-index: -1;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.12), transparent 45%);
+    animation: glowDrift 14s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .hero-card > * {
+    position: relative;
+  }
+
+  /* ---- Scroll reveals ---- */
+  .motion .scroll-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  .motion .scroll-reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Timeline rows slide in from the side */
+  .motion .timeline-row.scroll-reveal {
+    transform: translateX(-24px);
+    transition-delay: calc(var(--i, 0) * 120ms);
+  }
+
+  .motion .timeline-row.scroll-reveal.is-in {
+    transform: none;
+  }
+
+  /* Countdown boxes pop in */
+  .motion .unit-box.scroll-reveal {
+    transform: scale(0.85);
+    transition-delay: calc(var(--i, 0) * 100ms);
+  }
+
+  .motion .unit-box.scroll-reveal.is-in {
+    transform: none;
+  }
+
+  /* Ornaments draw outward from the center once their section appears */
+  .motion .info-card h2::after,
+  .motion .info-card .section-label::after {
+    transform: scaleX(0);
+    transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+  }
+
+  .motion .info-card.is-in h2::after,
+  .motion .info-card.is-in .section-label::after {
+    transform: scaleX(1);
+  }
+
+  /* ---- Countdown numbers tick ---- */
+  .unit-box span.tick {
+    animation: tick 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ---- Main button: a light sweep every few seconds ---- */
+  .primary-btn {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .primary-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: buttonShine 4.5s ease-in-out 2.5s infinite;
+    pointer-events: none;
+  }
+
+  /* Hover lift on the parents' cards */
+  .mention-family {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .mention-family:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(92, 0, 22, 0.1);
+  }
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes ampIn {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.12); }
+  24% { transform: scale(1); }
+  36% { transform: scale(1.08); }
+  48% { transform: scale(1); }
+}
+
+@keyframes glowDrift {
+  from { transform: translate(-8%, -4%); }
+  to { transform: translate(18%, 10%); }
+}
+
+@keyframes tick {
+  from {
+    opacity: 0.2;
+    transform: translateY(-40%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes buttonShine {
+  0% { transform: translateX(-120%); }
+  35%, 100% { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion .cta-row > .is-in:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Same text size on both RSVP buttons (a <button> does not inherit font size) */
+.primary-btn,
+.secondary-btn {
+  font-size: 0.95rem;
+}

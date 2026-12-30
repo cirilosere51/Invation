@@ -67,8 +67,8 @@ app.innerHTML = `
         <p class="section-label">Program</p>
 
         <div class="timeline-row">
-          <span>Wedding Ceremony</span>
-          <strong>3:30 PM</strong>
+          <span>Civil Wedding Ceremony</span>
+          <strong>8:30 PM</strong>
         </div>
         <div class="timeline-row">
           <span>Family Blessing</span>
@@ -284,6 +284,17 @@ const addToCalendar = () => {
 
 confirmAttendanceBtn?.addEventListener('click', addToCalendar)
 
+// Update one countdown number, with a small tick animation when it changes
+const setUnit = (unit: HTMLElement | null, value: number) => {
+  if (!unit) return
+  const text = String(value).padStart(2, '0')
+  if (unit.textContent === text) return
+  unit.textContent = text
+  unit.classList.remove('tick')
+  void unit.offsetWidth // restart the animation
+  unit.classList.add('tick')
+}
+
 const updateCountdown = () => {
   const diff = targetDate.getTime() - Date.now()
 
@@ -302,10 +313,10 @@ const updateCountdown = () => {
   const minutes = Math.floor((diff / (1000 * 60)) % 60)
   const seconds = Math.floor((diff / 1000) % 60)
 
-  if (dayUnit) dayUnit.textContent = String(days).padStart(2, '0')
-  if (hourUnit) hourUnit.textContent = String(hours).padStart(2, '0')
-  if (minuteUnit) minuteUnit.textContent = String(minutes).padStart(2, '0')
-  if (secondUnit) secondUnit.textContent = String(seconds).padStart(2, '0')
+  setUnit(dayUnit, days)
+  setUnit(hourUnit, hours)
+  setUnit(minuteUnit, minutes)
+  setUnit(secondUnit, seconds)
 }
 
 updateCountdown()
@@ -441,4 +452,37 @@ function revealElements() {
 
 if (countdownRoot) {
   countdownRoot.setAttribute('aria-live', 'polite')
+}
+
+// Motion: sections and their items glide in as the guest scrolls to them
+const motionAllowed =
+  'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+if (motionAllowed) {
+  document.documentElement.classList.add('motion')
+
+  const revealTargets = document.querySelectorAll<HTMLElement>(
+    '.info-card, .timeline-row, .mention-family, .sponsor-list li, .unit-box, .cta-row > *',
+  )
+
+  // Stagger items that share a parent (sponsor names, timeline rows, countdown boxes...)
+  revealTargets.forEach((element) => {
+    element.classList.add('scroll-reveal')
+    const siblings = Array.from(element.parentElement?.children ?? []).filter((child) =>
+      child.classList.contains('scroll-reveal'),
+    )
+    element.style.setProperty('--i', String(siblings.indexOf(element)))
+  })
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('is-in')
+        revealObserver.unobserve(entry.target)
+      })
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -20px 0px' },
+  )
+  revealTargets.forEach((element) => revealObserver.observe(element))
 }
