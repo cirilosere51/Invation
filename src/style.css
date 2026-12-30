@@ -1,19 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --paper: #fffaf5;
-  --blush: #fbe4e6;
-  --peach: #fde9da;
-  --ink: #3b1f2b;
-  --text: #5a4450;
-  --muted: #8a7380;
-  --rose: #c2416b;
-  --rose-deep: #9e2a52;
-  --gold: #b8893b;
-  --gold-soft: #e9cf9f;
-  --line: rgba(59, 31, 43, 0.12);
-  --card: rgba(255, 255, 255, 0.72);
-  --shadow: rgba(110, 45, 70, 0.14);
+  --paper: #ffffff;
+  --blush: #f7eef0;
+  --peach: #fbf6f7;
+  --ink: #4a0d1c;
+  --text: #4d3b40;
+  --muted: #866c73;
+  --rose: #800020;
+  --rose-deep: #5c0016;
+  --gold: #800020;
+  --gold-soft: #e6cdd3;
+  --line: rgba(128, 0, 32, 0.12);
+  --card: rgba(255, 255, 255, 0.92);
+  --shadow: rgba(92, 0, 22, 0.12);
 }
 
 * {
@@ -29,9 +29,9 @@ body {
   min-height: 100vh;
   font-family: 'Inter', sans-serif;
   background:
-    radial-gradient(circle at 12% 8%, rgba(244, 170, 190, 0.45), transparent 38%),
-    radial-gradient(circle at 90% 92%, rgba(240, 196, 140, 0.4), transparent 40%),
-    linear-gradient(135deg, #fdeef0 0%, #fff8f1 50%, #fbe9dc 100%);
+    radial-gradient(circle at 12% 8%, rgba(128, 0, 32, 0.08), transparent 40%),
+    radial-gradient(circle at 90% 92%, rgba(128, 0, 32, 0.07), transparent 42%),
+    linear-gradient(135deg, #fbf5f6 0%, #ffffff 50%, #f8f0f2 100%);
   background-attachment: fixed;
   color: var(--text);
 }
@@ -51,8 +51,8 @@ img {
 .page-shell {
   position: relative;
   width: min(920px, 100%);
-  background: rgba(255, 250, 245, 0.82);
-  border: 1px solid rgba(184, 137, 59, 0.35);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(128, 0, 32, 0.35);
   border-radius: 32px;
   box-shadow: 0 30px 80px var(--shadow);
   overflow: hidden;
@@ -74,13 +74,13 @@ img {
 .page-shell::before {
   left: -14rem;
   top: -12rem;
-  background: rgba(244, 164, 186, 0.5);
+  background: rgba(128, 0, 32, 0.07);
 }
 
 .page-shell::after {
   right: -12rem;
   bottom: -16rem;
-  background: rgba(240, 200, 140, 0.45);
+  background: rgba(128, 0, 32, 0.06);
 }
 
 .hero-card,
@@ -101,7 +101,7 @@ img {
   align-items: center;
   justify-content: center;
   padding: 8px 16px;
-  border: 1px solid rgba(184, 137, 59, 0.4);
+  border: 1px solid rgba(128, 0, 32, 0.4);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.6);
   color: var(--gold);
@@ -178,11 +178,11 @@ h1 .amp {
   justify-content: center;
   gap: 16px;
   background: var(--card);
-  border: 1px solid rgba(184, 137, 59, 0.3);
+  border: 1px solid rgba(128, 0, 32, 0.3);
   border-radius: 24px;
   padding: 18px 22px;
   min-height: 110px;
-  box-shadow: 0 10px 30px rgba(110, 45, 70, 0.08);
+  box-shadow: 0 10px 30px rgba(92, 0, 22, 0.08);
 }
 
 .date-part {
@@ -264,7 +264,7 @@ h1 .amp {
   border-radius: 24px;
   padding: 28px 26px;
   color: var(--text);
-  box-shadow: 0 10px 30px rgba(110, 45, 70, 0.06);
+  box-shadow: 0 10px 30px rgba(92, 0, 22, 0.06);
 }
 
 .section-label {
@@ -449,7 +449,7 @@ h1 .amp {
 .calendar-help {
   width: min(92vw, 420px);
   padding: 28px 24px 24px;
-  border: 1px solid rgba(184, 137, 59, 0.3);
+  border: 1px solid rgba(128, 0, 32, 0.3);
   border-radius: 24px;
   background: var(--paper);
   color: var(--text);
@@ -462,7 +462,7 @@ h1 .amp {
 }
 
 .calendar-help::backdrop {
-  background: rgba(40, 18, 28, 0.6);
+  background: rgba(36, 4, 12, 0.6);
   backdrop-filter: blur(3px);
 }
 
@@ -535,7 +535,7 @@ h1 .amp {
 }
 
 .lightbox::backdrop {
-  background: rgba(40, 18, 28, 0.82);
+  background: rgba(36, 4, 12, 0.82);
   backdrop-filter: blur(4px);
 }
 
@@ -616,6 +616,25 @@ h1 .amp {
   color: var(--ink);
 }
 
+.sponsor-list.single {
+  grid-template-columns: 1fr;
+}
+
+.mention-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.mention-family h3 {
+  margin: 0 0 6px;
+  color: var(--rose);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
 
 .countdown {
   display: grid;
@@ -632,7 +651,7 @@ h1 .amp {
   min-height: 110px;
   border-radius: 18px;
   background: linear-gradient(160deg, var(--blush), var(--peach));
-  border: 1px solid rgba(184, 137, 59, 0.25);
+  border: 1px solid rgba(128, 0, 32, 0.25);
 }
 
 .unit-box span {
@@ -693,12 +712,12 @@ h1 .amp {
 .primary-btn {
   background: linear-gradient(135deg, var(--rose), var(--rose-deep));
   color: #fff;
-  box-shadow: 0 14px 30px rgba(194, 65, 107, 0.3);
+  box-shadow: 0 14px 30px rgba(128, 0, 32, 0.3);
 }
 
 .secondary-btn {
   background: #fff;
-  border: 1px solid rgba(184, 137, 59, 0.5);
+  border: 1px solid rgba(128, 0, 32, 0.5);
   color: var(--ink);
 }
 
@@ -728,6 +747,16 @@ h1 .amp {
   font-weight: 400;
 }
 
+/* Keep each name whole when the signature wraps on phones */
+.signature .sig-name {
+  display: inline-block;
+  margin: 0;
+  font-size: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+}
+
 .music-toggle {
   position: fixed;
   right: 18px;
@@ -737,12 +766,12 @@ h1 .amp {
   height: 52px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(184, 137, 59, 0.5);
+  border: 1px solid rgba(128, 0, 32, 0.5);
   border-radius: 50%;
   background: linear-gradient(135deg, var(--rose), var(--rose-deep));
   color: #fff;
   font-size: 1.4rem;
-  box-shadow: 0 12px 28px rgba(194, 65, 107, 0.35);
+  box-shadow: 0 12px 28px rgba(128, 0, 32, 0.35);
   cursor: pointer;
   opacity: 0.75;
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -781,8 +810,8 @@ h1 .amp {
   position: absolute;
   top: -10%;
   border-radius: 80% 0 80% 0;
-  background: linear-gradient(135deg, rgba(255, 214, 224, 0.95), rgba(232, 120, 155, 0.75));
-  box-shadow: 0 0 8px rgba(232, 120, 155, 0.2);
+  background: linear-gradient(135deg, rgba(196, 92, 112, 0.75), rgba(128, 0, 32, 0.6));
+  box-shadow: 0 0 8px rgba(128, 0, 32, 0.15);
   transform: rotate(45deg);
   animation-name: floatDown;
   animation-timing-function: ease-in-out;
@@ -856,6 +885,15 @@ h1 .amp {
 
   .sponsor-list {
     grid-template-columns: 1fr;
+  }
+
+  .mention-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .signature strong {
+    font-size: 1.9rem;
   }
 
   .photo-grid {

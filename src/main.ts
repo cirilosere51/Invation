@@ -84,6 +84,28 @@ app.innerHTML = `
         </div>
       </section>
 
+      <section class="info-card sponsors-card mention-card">
+        <p class="section-label">Special Mention</p>
+        <h2>Our beloved parents</h2>
+        <p class="sponsors-copy">With love and thanks to the parents who raised us and guide us still.</p>
+        <div class="mention-grid">
+          <div class="mention-family">
+            <h3>Parents of the Groom</h3>
+            <ul class="sponsor-list single">
+              <li>Gemma S. Walog</li>
+              <li>Roberto A. Walog</li>
+            </ul>
+          </div>
+          <div class="mention-family">
+            <h3>Parents of the Bride</h3>
+            <ul class="sponsor-list single">
+              <li>Lucia A. Torreon</li>
+              <li>Randy O. Torreon</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section class="info-card sponsors-card">
         <p class="section-label">Principal Sponsors</p>
         <h2>With gratitude</h2>
@@ -100,6 +122,8 @@ app.innerHTML = `
           <li>Jaime Cere</li>
           <li>Avelardo Sere</li>
           <li>Russell Deiparine</li>
+          <li>Maribeth Pantoja</li>
+          <li>Erwin Pantoja</li>
         </ul>
       </section>
 
@@ -138,7 +162,7 @@ app.innerHTML = `
 
     <footer class="signature reveal">
       <span>With love,</span>
-      <strong>Paul Gembert S. Walog & Princess A. Torreon</strong>
+      <strong><span class="sig-name">Paul Gembert S. Walog</span> <span class="sig-name">&amp; Princess A. Torreon</span></strong>
     </footer>
   </div>
 
