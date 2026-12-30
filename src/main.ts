@@ -1,6 +1,6 @@
 import './style.css'
 
-const targetDate = new Date('2027-01-11T08:30:00+08:00')
+const targetDate = new Date('2027-01-11T10:00:00+08:00')
 
 const app = document.querySelector<HTMLDivElement>('#app')
 
@@ -30,8 +30,8 @@ app.innerHTML = `
         </div>
 
         <div class="details-part">
-          <span class="time">8:30 AM</span>
-          <span class="venue">Municipal Hall of Getafe</span>
+          <span class="time">10:00 AM</span>
+          <span class="venue">Buyog Ilaya, Getafe, Bohol</span>
         </div>
       </div>
     </header>
@@ -214,7 +214,7 @@ const isInAppBrowser = /FBAN|FBAV|FB_IAB|FB4A|Messenger|Instagram|Line\/|; wv\)/
 
 const weddingEndDate = new Date('2027-01-11T21:00:00+08:00')
 const weddingTitle = 'Paul Gembert S. Walog & Princess A. Torreon Wedding'
-const weddingLocation = 'Municipal Hall of Getafe, Bohol'
+const weddingLocation = 'Buyog Ilaya, Getafe, Bohol'
 const weddingDetails = 'A special day of love, celebration, and unforgettable memories.'
 
 // Computers: save the .ics, which opens in the computer's calendar (Outlook, Windows Calendar, Apple Calendar)

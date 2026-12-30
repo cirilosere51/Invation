@@ -5,13 +5,13 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:gembert-princess-wedding-20270111@invation-five.vercel.app
-SEQUENCE:3
+SEQUENCE:4
 DTSTAMP:20261216T120000Z
-DTSTART:20270111T003000Z
+DTSTART:20270111T020000Z
 DTEND:20270111T130000Z
 SUMMARY:Paul Gembert S. Walog & Princess A. Torreon Wedding
 DESCRIPTION:A special day of love\, celebration\, and unforgettable memories.
-LOCATION:Municipal Hall of Getafe\, Bohol
+LOCATION:Buyog Ilaya\, Getafe\, Bohol
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Gembert & Princess wedding is one week away
@@ -19,7 +19,7 @@ TRIGGER:-P7D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Gembert & Princess wedding is tomorrow at 8:30 AM
+DESCRIPTION:Gembert & Princess wedding is tomorrow at 10:00 AM
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
@@ -30,7 +30,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:gembert-princess-rsvp-20270107@invation-five.vercel.app
-SEQUENCE:3
+SEQUENCE:4
 DTSTAMP:20261216T120000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
