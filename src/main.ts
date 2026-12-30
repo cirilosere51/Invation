@@ -188,11 +188,11 @@ app.innerHTML = `
   <dialog class="calendar-help" id="calendarHelp" aria-labelledby="calendarHelpTitle">
     <p class="section-label">Add to your calendar</p>
     <h3 id="calendarHelpTitle">Open this invitation in your browser</h3>
-    <p>Messenger can't open your phone's calendar. Tap <strong>Open in Chrome</strong>, then <strong>Add to Calendar</strong> and <strong>Save</strong>.</p>
+    <p>Messenger can't open your phone's calendar. Tap <strong>Open in <span data-browser>Chrome</span></strong>, then <strong>Add to Calendar</strong> and <strong data-save-word>Save</strong>.</p>
     <div class="calendar-help-actions">
       <a class="primary-btn" id="openChromeBtn" href="#">Open in Chrome</a>
     </div>
-    <p class="calendar-help-alt">If Chrome doesn't open: tap <strong>⋯</strong> at the top right, choose <strong>Open in browser</strong>, then tap <strong>Confirm Attendance</strong> again.</p>
+    <p class="calendar-help-alt">If <span data-browser>Chrome</span> doesn't open: tap <strong>⋯</strong> at the top right, choose <strong>Open in <span data-browser-menu>browser</span></strong>, then tap <strong>Confirm Attendance</strong> again.</p>
     <div class="calendar-help-actions">
       <button type="button" class="secondary-btn" id="copyLinkBtn">Copy link</button>
       <button type="button" class="secondary-btn" id="calendarHelpClose">Close</button>
@@ -202,7 +202,7 @@ app.innerHTML = `
   <dialog class="calendar-help" id="calendarPrompt" aria-labelledby="calendarPromptTitle">
     <p class="section-label">Add to your calendar</p>
     <h3 id="calendarPromptTitle">Save the date on your phone</h3>
-    <p>Tap <strong>Add to Calendar</strong>, then <strong>Save</strong>, to add the wedding date and time to your phone's calendar.</p>
+    <p>Tap <strong>Add to Calendar</strong>, then <strong data-save-word>Save</strong>, to add the wedding date and time to your phone's calendar.</p>
     <div class="calendar-help-actions">
       <button type="button" class="primary-btn" id="calendarPromptAdd">Add to Calendar</button>
       <button type="button" class="secondary-btn" id="calendarPromptClose">Not now</button>
@@ -238,9 +238,14 @@ const isAppleDevice = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)
 
 const isAndroid = /Android/i.test(navigator.userAgent)
 
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+
 // Browsers built into apps (Messenger, Facebook, Instagram, ...) cannot open the calendar app.
 // "; wv)" marks any Android in-app web view.
-const isInAppBrowser = /FBAN|FBAV|FB_IAB|FB4A|Messenger|Instagram|Line\/|; wv\)/i.test(navigator.userAgent)
+// On iPhone, any browser without the "Safari/" token is an app's built-in web view.
+const isInAppBrowser =
+  /FBAN|FBAV|FB_IAB|FB4A|Messenger|Instagram|Line\/|; wv\)/i.test(navigator.userAgent) ||
+  (isIOS && !/Safari\//.test(navigator.userAgent))
 
 const weddingEndDate = new Date('2027-01-11T21:00:00+08:00')
 const weddingTitle = 'Paul Gembert S. Walog & Princess A. Torreon Wedding'
@@ -292,13 +297,13 @@ calendarHelp?.addEventListener('click', (event) => {
 })
 
 const addToCalendar = () => {
-  if (isAndroid && isInAppBrowser) {
-    // Messenger & co. show "Webpage not available" for calendar links: explain how to open the real browser
+  if ((isAndroid || isIOS) && isInAppBrowser) {
+    // Messenger & co. can't open the phone's calendar: offer a one-tap jump to Chrome / Safari
     calendarHelp?.showModal()
     return
   }
 
-  if (isAppleDevice && navigator.maxTouchPoints > 0) {
+  if (isIOS || (isAppleDevice && navigator.maxTouchPoints > 0)) {
     // iPhone / iPad: shows the Calendar app's own Add sheet, with the reminders
     window.location.href = calendarFileUrl
   } else if (isAndroid) {
@@ -314,14 +319,24 @@ const addToCalendar = () => {
 
 confirmAttendanceBtn?.addEventListener('click', addToCalendar)
 
-// Messenger on Android: jump straight to Chrome. The ?calendar=1 flag makes the
-// invitation offer the one-tap Add to Calendar prompt as soon as Chrome opens it.
+// Messenger & co.: jump straight to Chrome (Android) or Safari (iPhone). The ?calendar=1 flag
+// makes the invitation offer the one-tap Add to Calendar prompt as soon as the browser opens it.
 const openChromeBtn = document.querySelector<HTMLAnchorElement>('#openChromeBtn')
 if (openChromeBtn) {
   const target = new URL(window.location.href)
   target.hash = ''
   target.searchParams.set('calendar', '1')
-  openChromeBtn.href = `intent://${target.host}${target.pathname}${target.search}#Intent;scheme=https;package=com.android.chrome;end`
+  const path = `${target.host}${target.pathname}${target.search}`
+  if (isIOS) {
+    // iOS 17+: x-safari-https:// opens the page in Safari from any app
+    openChromeBtn.href = `x-safari-https://${path}`
+    openChromeBtn.textContent = 'Open in Safari'
+    document.querySelectorAll('[data-browser]').forEach((el) => (el.textContent = 'Safari'))
+    document.querySelectorAll('[data-browser-menu]').forEach((el) => (el.textContent = 'external browser'))
+    document.querySelectorAll('[data-save-word]').forEach((el) => (el.textContent = 'Add'))
+  } else {
+    openChromeBtn.href = `intent://${path}#Intent;scheme=https;package=com.android.chrome;end`
+  }
 }
 
 const calendarPrompt = document.querySelector<HTMLDialogElement>('#calendarPrompt')
