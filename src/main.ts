@@ -50,16 +50,82 @@ app.innerHTML = `
       <section class="info-card gallery-card">
         <p class="section-label">Our Moments</p>
         <h2>Little adventures, together</h2>
-        <div class="photo-grid">
-          <button type="button" class="photo photo-wide" data-photo="/photos/moment-gallery.jpg" aria-label="View photo: Gembert and Princess at an art gallery">
-            <img src="/photos/moment-gallery.jpg" alt="Gembert and Princess smiling together at an art gallery" width="1600" height="1200" loading="lazy" decoding="async" />
+        <div class="slideshow" data-slideshow aria-roledescription="carousel" aria-label="Photo slideshow">
+          <div class="slide-stage">
+            <figure class="slide active" aria-hidden="false">
+              <div class="slide-backdrop" style="background-image: url('/photos/prenup-featured.jpg')"></div>
+              <button type="button" class="slide-photo" data-photo="/photos/prenup-featured.jpg" aria-label="View photo full screen: Princess seated with Gembert standing behind her, both smiling, holding a white bouquet">
+                <img src="/photos/prenup-featured.jpg" alt="Princess seated with Gembert standing behind her, both smiling, holding a white bouquet" width="1067" height="1600" decoding="async" />
+              </button>
+            </figure>
+            <figure class="slide" aria-hidden="true">
+              <div class="slide-backdrop" style="background-image: url('/photos/prenup-embrace.jpg')"></div>
+              <button type="button" class="slide-photo" data-photo="/photos/prenup-embrace.jpg" aria-label="View photo full screen: Princess and Gembert embracing and smiling at each other" tabindex="-1">
+                <img src="/photos/prenup-embrace.jpg" alt="Princess and Gembert embracing and smiling at each other" width="1067" height="1600" loading="lazy" decoding="async" />
+              </button>
+            </figure>
+            <figure class="slide" aria-hidden="true">
+              <div class="slide-backdrop" style="background-image: url('/photos/prenup-bouquet.jpg')"></div>
+              <button type="button" class="slide-photo" data-photo="/photos/prenup-bouquet.jpg" aria-label="View photo full screen: Princess seated on Gembert's lap, holding a white bouquet above his head" tabindex="-1">
+                <img src="/photos/prenup-bouquet.jpg" alt="Princess seated on Gembert's lap, holding a white bouquet above his head" width="1067" height="1600" loading="lazy" decoding="async" />
+              </button>
+            </figure>
+            <figure class="slide" aria-hidden="true">
+              <div class="slide-backdrop" style="background-image: url('/photos/prenup-bride.jpg')"></div>
+              <button type="button" class="slide-photo" data-photo="/photos/prenup-bride.jpg" aria-label="View photo full screen: Princess in a white dress and floral crown, holding a white bouquet" tabindex="-1">
+                <img src="/photos/prenup-bride.jpg" alt="Princess in a white dress and floral crown, holding a white bouquet" width="1067" height="1600" loading="lazy" decoding="async" />
+              </button>
+            </figure>
+            <figure class="slide" aria-hidden="true">
+              <div class="slide-backdrop" style="background-image: url('/photos/prenup-hug.jpg')"></div>
+              <button type="button" class="slide-photo" data-photo="/photos/prenup-hug.jpg" aria-label="View photo full screen: Princess hugging Gembert from behind, both wearing playful sunglasses" tabindex="-1">
+                <img src="/photos/prenup-hug.jpg" alt="Princess hugging Gembert from behind, both wearing playful sunglasses" width="1067" height="1600" loading="lazy" decoding="async" />
+              </button>
+            </figure>
+            <figure class="slide" aria-hidden="true">
+              <div class="slide-backdrop" style="background-image: url('/photos/prenup-smile.jpg')"></div>
+              <button type="button" class="slide-photo" data-photo="/photos/prenup-smile.jpg" aria-label="View photo full screen: Gembert and Princess smiling together on a chair, bouquet raised" tabindex="-1">
+                <img src="/photos/prenup-smile.jpg" alt="Gembert and Princess smiling together on a chair, bouquet raised" width="1067" height="1600" loading="lazy" decoding="async" />
+              </button>
+            </figure>
+            <figure class="slide" aria-hidden="true">
+              <div class="slide-backdrop" style="background-image: url('/photos/prenup-kiss.jpg')"></div>
+              <button type="button" class="slide-photo" data-photo="/photos/prenup-kiss.jpg" aria-label="View photo full screen: Gembert and Princess sharing a kiss behind a white bouquet" tabindex="-1">
+                <img src="/photos/prenup-kiss.jpg" alt="Gembert and Princess sharing a kiss behind a white bouquet" width="1067" height="1600" loading="lazy" decoding="async" />
+              </button>
+            </figure>
+            <button type="button" class="slide-nav slide-prev" aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <button type="button" class="slide-nav slide-next" aria-label="Next photo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+            <div class="slide-counter" aria-live="polite"><strong data-slide-current>01</strong><span>/ 07</span></div>
+            <div class="slide-progress" aria-hidden="true"><span></span></div>
+          </div>
+          <div class="slide-thumbs">
+          <button type="button" class="slide-thumb active" data-slide="0" aria-label="Show photo 1 of 7" aria-current="true">
+            <img src="/photos/prenup-featured.jpg" alt="" width="1067" height="1600" loading="lazy" decoding="async" />
           </button>
-          <button type="button" class="photo" data-photo="/photos/moment-pool.jpg" aria-label="View photo: Gembert and Princess by the pool">
-            <img src="/photos/moment-pool.jpg" alt="Gembert and Princess together by a resort pool" width="1200" height="1600" loading="lazy" decoding="async" />
+          <button type="button" class="slide-thumb" data-slide="1" aria-label="Show photo 2 of 7">
+            <img src="/photos/prenup-embrace.jpg" alt="" width="1067" height="1600" loading="lazy" decoding="async" />
           </button>
-          <button type="button" class="photo" data-photo="/photos/moment-viewpoint.jpg" aria-label="View photo: Gembert and Princess at a mountain viewpoint">
-            <img src="/photos/moment-viewpoint.jpg" alt="Gembert and Princess at a mountain viewpoint under a clear blue sky" width="1200" height="1600" loading="lazy" decoding="async" />
+          <button type="button" class="slide-thumb" data-slide="2" aria-label="Show photo 3 of 7">
+            <img src="/photos/prenup-bouquet.jpg" alt="" width="1067" height="1600" loading="lazy" decoding="async" />
           </button>
+          <button type="button" class="slide-thumb" data-slide="3" aria-label="Show photo 4 of 7">
+            <img src="/photos/prenup-bride.jpg" alt="" width="1067" height="1600" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="slide-thumb" data-slide="4" aria-label="Show photo 5 of 7">
+            <img src="/photos/prenup-hug.jpg" alt="" width="1067" height="1600" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="slide-thumb" data-slide="5" aria-label="Show photo 6 of 7">
+            <img src="/photos/prenup-smile.jpg" alt="" width="1067" height="1600" loading="lazy" decoding="async" />
+          </button>
+          <button type="button" class="slide-thumb" data-slide="6" aria-label="Show photo 7 of 7">
+            <img src="/photos/prenup-kiss.jpg" alt="" width="1067" height="1600" loading="lazy" decoding="async" />
+          </button>
+          </div>
         </div>
       </section>
 
@@ -485,4 +551,92 @@ if (motionAllowed) {
     { threshold: 0.08, rootMargin: '0px 0px -20px 0px' },
   )
   revealTargets.forEach((element) => revealObserver.observe(element))
+}
+
+// Photo slideshow: crossfade, arrows, thumbnails, swipe and gentle autoplay
+const slideshow = document.querySelector<HTMLElement>('[data-slideshow]')
+
+if (slideshow) {
+  const slides = Array.from(slideshow.querySelectorAll<HTMLElement>('.slide'))
+  const thumbs = Array.from(slideshow.querySelectorAll<HTMLButtonElement>('.slide-thumb'))
+  const counter = slideshow.querySelector<HTMLElement>('[data-slide-current]')
+  const progress = slideshow.querySelector<HTMLElement>('.slide-progress span')
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const autoplayDelay = 5000
+  let current = 0
+  let timer: number | undefined
+
+  const restartProgress = () => {
+    if (!progress || reducedMotion) return
+    progress.style.animation = 'none'
+    void progress.offsetWidth
+    progress.style.animation = `slideProgress ${autoplayDelay}ms linear forwards`
+  }
+
+  const show = (index: number) => {
+    current = (index + slides.length) % slides.length
+    slides.forEach((slide, i) => {
+      const active = i === current
+      slide.classList.toggle('active', active)
+      slide.setAttribute('aria-hidden', String(!active))
+      slide.querySelector('button')?.setAttribute('tabindex', active ? '0' : '-1')
+    })
+    thumbs.forEach((thumb, i) => {
+      thumb.classList.toggle('active', i === current)
+      if (i === current) thumb.setAttribute('aria-current', 'true')
+      else thumb.removeAttribute('aria-current')
+    })
+    // Keep the active thumbnail in view by scrolling only the thumbnail row (never the page)
+    const thumbRow = thumbs[current]?.parentElement
+    const activeThumb = thumbs[current]
+    if (thumbRow && activeThumb) {
+      thumbRow.scrollTo({
+        left: activeThumb.offsetLeft - (thumbRow.clientWidth - activeThumb.clientWidth) / 2,
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      })
+    }
+    if (counter) counter.textContent = String(current + 1).padStart(2, '0')
+    restartProgress()
+  }
+
+  const stop = () => window.clearInterval(timer)
+  const start = () => {
+    stop()
+    if (reducedMotion) return
+    restartProgress()
+    timer = window.setInterval(() => show(current + 1), autoplayDelay)
+  }
+  const go = (index: number) => {
+    show(index)
+    start()
+  }
+
+  slideshow.querySelector('.slide-prev')?.addEventListener('click', () => go(current - 1))
+  slideshow.querySelector('.slide-next')?.addEventListener('click', () => go(current + 1))
+  thumbs.forEach((thumb) => thumb.addEventListener('click', () => go(Number(thumb.dataset.slide))))
+
+  slideshow.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') go(current - 1)
+    if (event.key === 'ArrowRight') go(current + 1)
+  })
+
+  // Swipe left/right on phones
+  let touchStartX = 0
+  const stage = slideshow.querySelector<HTMLElement>('.slide-stage')
+  stage?.addEventListener('touchstart', (event) => {
+    touchStartX = event.touches[0].clientX
+  }, { passive: true })
+  stage?.addEventListener('touchend', (event) => {
+    const distance = event.changedTouches[0].clientX - touchStartX
+    if (Math.abs(distance) > 40) go(current + (distance < 0 ? 1 : -1))
+  })
+
+  // Pause while the guest hovers, while a photo is open, or when the tab is hidden
+  slideshow.addEventListener('mouseenter', stop)
+  slideshow.addEventListener('mouseleave', start)
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()))
+  lightbox?.addEventListener('close', start)
+  slideshow.querySelectorAll('.slide-photo').forEach((photo) => photo.addEventListener('click', stop))
+
+  start()
 }
