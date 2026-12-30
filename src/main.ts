@@ -188,7 +188,7 @@ app.innerHTML = `
   <dialog class="calendar-help" id="calendarHelp" aria-labelledby="calendarHelpTitle">
     <p class="section-label">Add to your calendar</p>
     <h3 id="calendarHelpTitle">Open this invitation in your browser</h3>
-    <p>Messenger can't open your phone's calendar. Tap <strong>Open in <span data-browser>Chrome</span></strong>, then <strong>Add to Calendar</strong> and <strong data-save-word>Save</strong>.</p>
+    <p><span data-app-name>Messenger</span> can't open your phone's calendar. Tap <strong>Open in <span data-browser>Chrome</span></strong>, then <strong>Add to Calendar</strong> and <strong data-save-word>Save</strong>.</p>
     <div class="calendar-help-actions">
       <a class="primary-btn" id="openChromeBtn" href="#">Open in Chrome</a>
     </div>
@@ -196,6 +196,16 @@ app.innerHTML = `
     <div class="calendar-help-actions">
       <button type="button" class="secondary-btn" id="copyLinkBtn">Copy link</button>
       <button type="button" class="secondary-btn" id="calendarHelpClose">Close</button>
+    </div>
+  </dialog>
+
+  <dialog class="calendar-help" id="desktopHelp" aria-labelledby="desktopHelpTitle">
+    <p class="section-label">Add to your calendar</p>
+    <h3 id="desktopHelpTitle">Open this invitation on your phone</h3>
+    <p>To add the wedding and its reminders to your phone's calendar, open this invitation on your phone and tap <strong>Confirm Attendance</strong>.</p>
+    <div class="calendar-help-actions">
+      <button type="button" class="secondary-btn" id="desktopDownload">Add to this computer instead</button>
+      <button type="button" class="secondary-btn" id="desktopHelpClose">Close</button>
     </div>
   </dialog>
 
@@ -236,16 +246,23 @@ const calendarFileUrl = '/wedding.ics'
 // (this also works inside in-app browsers like Messenger)
 const isAppleDevice = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)
 
-const isAndroid = /Android/i.test(navigator.userAgent)
+// Also catches Android phones with "Desktop site" switched on (they report Linux + touch screen)
+const isAndroid =
+  /Android/i.test(navigator.userAgent) ||
+  (/Linux/.test(navigator.userAgent) && !/CrOS/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
 
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
 
 // Browsers built into apps (Messenger, Facebook, Instagram, ...) cannot open the calendar app.
 // "; wv)" marks any Android in-app web view.
-// On iPhone, any browser without the "Safari/" token is an app's built-in web view.
+// On iPhone, only Safari opens the Calendar app's Add screen. Chrome, Firefox, Edge, ... (CriOS,
+// FxiOS, EdgiOS) download the file instead, and app web views have no "Safari/" token: all of
+// these get the one-tap "Open in Safari" jump.
 const isInAppBrowser =
   /FBAN|FBAV|FB_IAB|FB4A|Messenger|Instagram|Line\/|; wv\)/i.test(navigator.userAgent) ||
-  (isIOS && !/Safari\//.test(navigator.userAgent))
+  (isIOS && (!/Safari\//.test(navigator.userAgent) || /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(navigator.userAgent)))
+
+const isOtherIOSBrowser = isIOS && /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(navigator.userAgent)
 
 const weddingEndDate = new Date('2027-01-11T21:00:00+08:00')
 const weddingTitle = 'Paul Gembert S. Walog & Princess A. Torreon Wedding'
@@ -280,6 +297,15 @@ const openAndroidCalendar = () => {
 }
 
 const calendarHelp = document.querySelector<HTMLDialogElement>('#calendarHelp')
+const desktopHelp = document.querySelector<HTMLDialogElement>('#desktopHelp')
+document.querySelector('#desktopDownload')?.addEventListener('click', () => {
+  desktopHelp?.close()
+  downloadCalendarFile()
+})
+document.querySelector('#desktopHelpClose')?.addEventListener('click', () => desktopHelp?.close())
+desktopHelp?.addEventListener('click', (event) => {
+  if (event.target === desktopHelp) desktopHelp.close()
+})
 const copyLinkBtn = document.querySelector<HTMLButtonElement>('#copyLinkBtn')
 
 copyLinkBtn?.addEventListener('click', async () => {
@@ -309,7 +335,9 @@ const addToCalendar = () => {
   } else if (isAndroid) {
     openAndroidCalendar()
   } else {
-    downloadCalendarFile()
+    // Computer: there is no phone calendar here, so explain instead of silently downloading a file
+    desktopHelp?.showModal()
+    return
   }
 
   if (confirmAttendanceBtn) {
@@ -334,6 +362,9 @@ if (openChromeBtn) {
     document.querySelectorAll('[data-browser]').forEach((el) => (el.textContent = 'Safari'))
     document.querySelectorAll('[data-browser-menu]').forEach((el) => (el.textContent = 'external browser'))
     document.querySelectorAll('[data-save-word]').forEach((el) => (el.textContent = 'Add'))
+    if (isOtherIOSBrowser) {
+      document.querySelectorAll('[data-app-name]').forEach((el) => (el.textContent = 'This browser'))
+    }
   } else {
     openChromeBtn.href = `intent://${path}#Intent;scheme=https;package=com.android.chrome;end`
   }
