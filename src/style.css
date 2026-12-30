@@ -1662,283 +1662,6 @@ h1 .amp {
   }
 }
 
-/* ==========================================================================
-   Photo slideshow
-   ========================================================================== */
-
-.slideshow {
-  margin-top: 28px;
-}
-
-.slide-stage {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: 22px;
-  overflow: hidden;
-  background: #2a0710;
-  box-shadow: 0 24px 50px rgba(60, 0, 14, 0.22);
-  isolation: isolate;
-}
-
-.slide {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 1.1s ease, visibility 0s linear 1.1s;
-}
-
-.slide.active {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 1.1s ease, visibility 0s;
-  z-index: 1;
-}
-
-/* Same photo, blurred, fills the wide frame behind the portrait photo */
-.slide-backdrop {
-  position: absolute;
-  inset: -40px;
-  background-size: cover;
-  background-position: center;
-  filter: blur(28px) brightness(0.55) saturate(1.1);
-  transform: scale(1.1);
-}
-
-.slide-backdrop::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, transparent 30%, rgba(60, 0, 14, 0.55) 100%);
-}
-
-.slide-photo {
-  position: relative;
-  display: block;
-  height: 100%;
-  margin: 0 auto;
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: zoom-in;
-  aspect-ratio: 2 / 3;
-}
-
-.slide-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  box-shadow: 0 0 60px rgba(0, 0, 0, 0.35);
-}
-
-.slide.active .slide-photo img {
-  animation: slideZoom 6s ease-out forwards;
-}
-
-.slide-nav {
-  position: absolute;
-  top: 50%;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  margin-top: -23px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-  cursor: pointer;
-  transition: transform 0.25s ease, background 0.25s ease;
-}
-
-.slide-nav:hover,
-.slide-nav:focus-visible {
-  background: #fff;
-  transform: scale(1.08);
-}
-
-.slide-nav svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: var(--rose);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.slide-prev {
-  left: 18px;
-}
-
-.slide-next {
-  right: 18px;
-}
-
-.slide-counter {
-  position: absolute;
-  left: 20px;
-  bottom: 22px;
-  z-index: 3;
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(30, 0, 8, 0.45);
-  backdrop-filter: blur(6px);
-  color: #fff;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-}
-
-.slide-counter strong {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.15rem;
-  font-weight: 600;
-  font-variant-numeric: lining-nums;
-}
-
-.slide-counter span {
-  opacity: 0.8;
-}
-
-.slide-progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 3;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.slide-progress span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: #fff;
-  transform-origin: left;
-  transform: scaleX(0);
-}
-
-.slide-thumbs {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 16px;
-  padding: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.slide-thumbs::-webkit-scrollbar {
-  display: none;
-}
-
-.slide-thumb {
-  flex: 0 0 auto;
-  width: 62px;
-  aspect-ratio: 2 / 3;
-  padding: 0;
-  border: 2px solid transparent;
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--blush);
-  cursor: pointer;
-  opacity: 0.5;
-  transition: opacity 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-}
-
-.slide-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.slide-thumb:hover {
-  opacity: 0.85;
-}
-
-.slide-thumb.active {
-  opacity: 1;
-  border-color: var(--rose);
-  transform: translateY(-2px);
-}
-
-@keyframes slideZoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.05);
-  }
-}
-
-@keyframes slideProgress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@media (max-width: 640px) {
-  .slide-stage {
-    aspect-ratio: 4 / 5;
-    border-radius: 18px;
-  }
-
-  .slide-nav {
-    width: 38px;
-    height: 38px;
-    margin-top: -19px;
-  }
-
-  .slide-prev {
-    left: 10px;
-  }
-
-  .slide-next {
-    right: 10px;
-  }
-
-  .slide-counter {
-    left: 12px;
-    bottom: 14px;
-  }
-
-  .slide-thumbs {
-    justify-content: flex-start;
-  }
-
-  .slide-thumb {
-    width: 48px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slide,
-  .slide.active {
-    transition: none;
-  }
-
-  .slide.active .slide-photo img {
-    animation: none;
-  }
-}
-
-/* Warm maroon tint over the blurred slideshow backdrop */
-.slide-backdrop::after {
-  background:
-    linear-gradient(rgba(92, 0, 22, 0.32), rgba(92, 0, 22, 0.32)),
-    radial-gradient(ellipse at center, transparent 30%, rgba(60, 0, 14, 0.6) 100%);
-}
-
 /* Long program items wrap instead of running off the screen */
 .timeline-row {
   grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
@@ -1965,4 +1688,130 @@ h1 .amp {
 .slide-thumbs {
   min-width: 0;
   max-width: 100%;
+}
+
+/* ==========================================================================
+   Editorial photo layout: framed feature photo, then two mirrored mosaics
+   (one tall photo beside two stacked), all kept inside the page frame
+   ========================================================================== */
+
+.editorial {
+  display: grid;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.ed-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--blush);
+  cursor: zoom-in;
+}
+
+.ed-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, center 30%);
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+
+.ed-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(92, 0, 22, 0.18));
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.ed-photo:hover img {
+  transform: scale(1.045);
+}
+
+.ed-photo:hover::after {
+  opacity: 1;
+}
+
+.ed-photo:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+}
+
+/* Feature photo in a fine maroon mat, like a framed print */
+.ed-feature {
+  position: relative;
+  padding: 10px;
+  border: 1px solid rgba(128, 0, 32, 0.28);
+  margin-bottom: 18px;
+}
+
+.ed-banner {
+  aspect-ratio: 3 / 2;
+}
+
+/* Mosaic: tall photo on one side, two stacked on the other */
+.ed-mosaic {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+  aspect-ratio: 4 / 3;
+}
+
+.ed-mosaic .ed-tall {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.ed-mosaic-flip {
+  grid-template-columns: 1fr 1.15fr;
+}
+
+.ed-mosaic-flip .ed-tall {
+  grid-column: 2;
+}
+
+.ed-flourish {
+  display: block;
+  justify-self: center;
+  width: 64px;
+  height: 80px;
+  margin: 22px 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 150'%3E%3Cg fill='none' stroke='%23800020' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.75'%3E%3Cpath d='M60 146C57 112 63 82 60 44'/%3E%3Cpath d='M60 122c-15-4-23-14-25-26 13 2 22 12 25 26z'/%3E%3Cpath d='M41 107c6 2 12 7 16 12'/%3E%3Cpath d='M61 102c15-5 22-15 24-27-13 2-21 12-24 27z'/%3E%3Cpath d='M80 85c-6 3-11 8-15 13'/%3E%3Cpath d='M60 80c-12-5-18-14-19-24 11 2 17 11 19 24z'/%3E%3Cpath d='M60 63c9-4 14-11 15-19-9 2-14 9-15 19z'/%3E%3Cg transform='translate(60 30)'%3E%3Cpath d='M0-3C-6-10-6-22 0-27 6-22 6-10 0-3z'/%3E%3Cpath d='M0-3C-6-10-6-22 0-27 6-22 6-10 0-3z' transform='rotate(72)'/%3E%3Cpath d='M0-3C-6-10-6-22 0-27 6-22 6-10 0-3z' transform='rotate(144)'/%3E%3Cpath d='M0-3C-6-10-6-22 0-27 6-22 6-10 0-3z' transform='rotate(216)'/%3E%3Cpath d='M0-3C-6-10-6-22 0-27 6-22 6-10 0-3z' transform='rotate(288)'/%3E%3Ccircle r='3.5'/%3E%3Ccircle r='1' fill='%23800020'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (max-width: 640px) {
+  .editorial,
+  .ed-mosaic {
+    gap: 8px;
+  }
+
+  .ed-feature {
+    padding: 6px;
+    margin-bottom: 10px;
+  }
+
+  .ed-banner {
+    aspect-ratio: 4 / 5;
+  }
+
+  .ed-mosaic {
+    aspect-ratio: 1 / 1.05;
+  }
+
+  .ed-flourish {
+    width: 46px;
+    height: 58px;
+    margin: 14px 0;
+  }
 }
