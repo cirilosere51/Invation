@@ -83,10 +83,10 @@ app.innerHTML = `
       </section>
 
       <section class="info-card timeline-card">
-        <p class="section-label">Program</p>
+        <p class="section-label">Venue</p>
 
         <div class="timeline-row">
-          <span>Civil Wedding Ceremony</span>
+          <span>Buyog Ilaya, Getafe, Bohol</span>
           <strong>10:00 AM</strong>
         </div>
       </section>
