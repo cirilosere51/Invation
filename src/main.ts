@@ -19,7 +19,7 @@ app.innerHTML = `
       </div>
 
       <p class="eyebrow">You are warmly invited to celebrate</p>
-      <h1><span>Paul Gembert S. Walog</span><span class="amp">&</span><span>Princess A. Torreon</span></h1>
+      <h1><span>Paul Gembert S. Walog</span><span class="amp">&</span><span>Princes A. Torreon</span></h1>
       <p class="tagline">Together with our families, we invite you to witness our vows and share our joy.</p>
 
       <div class="date-panel">
@@ -52,31 +52,31 @@ app.innerHTML = `
         <h2>Little adventures, together</h2>
         <div class="editorial">
           <div class="ed-feature">
-            <button type="button" class="ed-photo ed-banner" style="--pos: center 10%" data-photo="/photos/prenup-featured.jpg" aria-label="View photo: Princess seated with Gembert standing behind her, both smiling, holding a white bouquet">
-              <img src="/photos/prenup-featured.jpg" alt="Princess seated with Gembert standing behind her, both smiling, holding a white bouquet" width="1067" height="1600" loading="lazy" decoding="async" />
+            <button type="button" class="ed-photo ed-banner" style="--pos: center 10%" data-photo="/photos/prenup-featured.jpg" aria-label="View photo: Princes seated with Gembert standing behind her, both smiling, holding a white bouquet">
+              <img src="/photos/prenup-featured.jpg" alt="Princes seated with Gembert standing behind her, both smiling, holding a white bouquet" width="1067" height="1600" loading="lazy" decoding="async" />
             </button>
           </div>
           <div class="ed-mosaic">
-            <button type="button" class="ed-photo ed-tall" style="--pos: center 30%" data-photo="/photos/prenup-embrace.jpg" aria-label="View photo: Princess and Gembert embracing and smiling at each other">
-              <img src="/photos/prenup-embrace.jpg" alt="Princess and Gembert embracing and smiling at each other" width="1067" height="1600" loading="lazy" decoding="async" />
+            <button type="button" class="ed-photo ed-tall" style="--pos: center 30%" data-photo="/photos/prenup-embrace.jpg" aria-label="View photo: Princes and Gembert embracing and smiling at each other">
+              <img src="/photos/prenup-embrace.jpg" alt="Princes and Gembert embracing and smiling at each other" width="1067" height="1600" loading="lazy" decoding="async" />
             </button>
-            <button type="button" class="ed-photo " style="--pos: center 38%" data-photo="/photos/prenup-bride.jpg" aria-label="View photo: Princess in a white dress and floral crown, holding a white bouquet">
-              <img src="/photos/prenup-bride.jpg" alt="Princess in a white dress and floral crown, holding a white bouquet" width="1067" height="1600" loading="lazy" decoding="async" />
+            <button type="button" class="ed-photo " style="--pos: center 38%" data-photo="/photos/prenup-bride.jpg" aria-label="View photo: Princes in a white dress and floral crown, holding a white bouquet">
+              <img src="/photos/prenup-bride.jpg" alt="Princes in a white dress and floral crown, holding a white bouquet" width="1067" height="1600" loading="lazy" decoding="async" />
             </button>
-            <button type="button" class="ed-photo " style="--pos: center 30%" data-photo="/photos/prenup-kiss.jpg" aria-label="View photo: Gembert and Princess sharing a kiss behind a white bouquet">
-              <img src="/photos/prenup-kiss.jpg" alt="Gembert and Princess sharing a kiss behind a white bouquet" width="1067" height="1600" loading="lazy" decoding="async" />
+            <button type="button" class="ed-photo " style="--pos: center 30%" data-photo="/photos/prenup-kiss.jpg" aria-label="View photo: Gembert and Princes sharing a kiss behind a white bouquet">
+              <img src="/photos/prenup-kiss.jpg" alt="Gembert and Princes sharing a kiss behind a white bouquet" width="1067" height="1600" loading="lazy" decoding="async" />
             </button>
           </div>
           <span class="ed-flourish" aria-hidden="true"></span>
           <div class="ed-mosaic ed-mosaic-flip">
-            <button type="button" class="ed-photo ed-tall" style="--pos: center 40%" data-photo="/photos/prenup-smile.jpg" aria-label="View photo: Gembert and Princess smiling together on a chair, bouquet raised">
-              <img src="/photos/prenup-smile.jpg" alt="Gembert and Princess smiling together on a chair, bouquet raised" width="1067" height="1600" loading="lazy" decoding="async" />
+            <button type="button" class="ed-photo ed-tall" style="--pos: center 40%" data-photo="/photos/prenup-smile.jpg" aria-label="View photo: Gembert and Princes smiling together on a chair, bouquet raised">
+              <img src="/photos/prenup-smile.jpg" alt="Gembert and Princes smiling together on a chair, bouquet raised" width="1067" height="1600" loading="lazy" decoding="async" />
             </button>
-            <button type="button" class="ed-photo " style="--pos: center 28%" data-photo="/photos/prenup-hug.jpg" aria-label="View photo: Princess hugging Gembert from behind, both wearing playful sunglasses">
-              <img src="/photos/prenup-hug.jpg" alt="Princess hugging Gembert from behind, both wearing playful sunglasses" width="1067" height="1600" loading="lazy" decoding="async" />
+            <button type="button" class="ed-photo " style="--pos: center 28%" data-photo="/photos/prenup-hug.jpg" aria-label="View photo: Princes hugging Gembert from behind, both wearing playful sunglasses">
+              <img src="/photos/prenup-hug.jpg" alt="Princes hugging Gembert from behind, both wearing playful sunglasses" width="1067" height="1600" loading="lazy" decoding="async" />
             </button>
-            <button type="button" class="ed-photo " style="--pos: center 40%" data-photo="/photos/prenup-bouquet.jpg" aria-label="View photo: Princess seated on Gembert's lap, holding a white bouquet above his head">
-              <img src="/photos/prenup-bouquet.jpg" alt="Princess seated on Gembert's lap, holding a white bouquet above his head" width="1067" height="1600" loading="lazy" decoding="async" />
+            <button type="button" class="ed-photo " style="--pos: center 40%" data-photo="/photos/prenup-bouquet.jpg" aria-label="View photo: Princes seated on Gembert's lap, holding a white bouquet above his head">
+              <img src="/photos/prenup-bouquet.jpg" alt="Princes seated on Gembert's lap, holding a white bouquet above his head" width="1067" height="1600" loading="lazy" decoding="async" />
             </button>
           </div>
         </div>
@@ -169,7 +169,7 @@ app.innerHTML = `
 
     <footer class="signature reveal">
       <span>With love,</span>
-      <strong><span class="sig-name">Paul Gembert S. Walog</span> <span class="sig-name">&amp; Princess A. Torreon</span></strong>
+      <strong><span class="sig-name">Paul Gembert S. Walog</span> <span class="sig-name">&amp; Princes A. Torreon</span></strong>
     </footer>
   </div>
 
@@ -243,7 +243,7 @@ const isInAppBrowser =
 const isOtherIOSBrowser = isIOS && /CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(navigator.userAgent)
 
 const weddingEndDate = new Date('2027-01-11T21:00:00+08:00')
-const weddingTitle = 'Paul Gembert S. Walog & Princess A. Torreon Wedding'
+const weddingTitle = 'Paul Gembert S. Walog & Princes A. Torreon Wedding'
 const weddingLocation = 'Buyog Ilaya, Getafe, Bohol'
 const weddingDetails = 'A special day of love, celebration, and unforgettable memories.'
 
