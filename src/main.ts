@@ -31,7 +31,7 @@ app.innerHTML = `
 
         <div class="details-part">
           <span class="time">8:30 AM</span>
-          <span class="venue">Buyog Ilaya, Getafe, Bohol</span>
+          <span class="venue">Wedding Ceremony</span>
         </div>
       </div>
     </header>
