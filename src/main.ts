@@ -87,7 +87,7 @@ app.innerHTML = `
 
         <div class="timeline-row">
           <span>Civil Wedding Ceremony</span>
-          <strong>8:30 PM</strong>
+          <strong>8:30 AM</strong>
         </div>
       </section>
 
