@@ -30,7 +30,7 @@ app.innerHTML = `
         </div>
 
         <div class="details-part">
-          <span class="time">10:00 AM</span>
+          <span class="time">8:30 AM</span>
           <span class="venue">Buyog Ilaya, Getafe, Bohol</span>
         </div>
       </div>
@@ -87,7 +87,7 @@ app.innerHTML = `
 
         <div class="timeline-row">
           <span>Civil Wedding Ceremony</span>
-          <strong>8:30 AM</strong>
+          <strong>10:00 AM</strong>
         </div>
       </section>
 
